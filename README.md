@@ -1,4 +1,4 @@
-# Pico navigation robot
+# Echo Navigator
 
 ![Board](https://img.shields.io/badge/board-Raspberry%20Pi%20Pico-c51a4a) ![Language](https://img.shields.io/badge/firmware-Arduino%20C%2B%2B-257de0) ![Sensors](https://img.shields.io/badge/ranging-4%20%C3%97%20HC--SR04-008a80) ![Best run](https://img.shields.io/badge/fastest%20full%20run-56.1%20s-191919)
 
@@ -34,7 +34,7 @@ It has no camera, gyroscope or outside positioning. **In testing it went from a 
 
 ## The task
 
-This was a group project for a university course. The robot had to do two things.
+We built this robot as a team, for a robotics competition with two events.
 
 **Navigation.** The field is a board 119.3 cm wide and 242.5 cm long. One end is a pocket with walls on three sides. The robot starts at a random place and angle inside the pocket, then has to:
 
