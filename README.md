@@ -6,6 +6,8 @@ A small two-wheeled robot that is put down anywhere in a walled start area, faci
 
 It has no camera, gyroscope or outside positioning. **In testing it went from a random start to the final wall five times, in 56.1 to 89.4 seconds**, against a 90 second limit.
 
+<p align="center"><a href="videos/competition.mp4"><img src="images/competition.gif" width="760" alt="The robot turning on the spot in the start area, then driving to the target"></a><br><sub>At the competition: it turns to find its position, then drives into the loop where the target is. Part of one run, at 4× speed. <a href="videos/competition.mp4">Real-time video</a></sub></p>
+
 <table>
 <tr>
 <td width="50%"><img src="images/robot_front_early.jpg" alt="Front of the robot: wooden chassis, castor wheel and two infrared sensors"><br><sub>The robot from the front, early November. The sonars and the drop servo came later.</sub></td>
@@ -73,6 +75,8 @@ flowchart LR
 | SG90 servo | Drops the item |
 | 12 V battery and 3 × 1.5 V cells | Motors and electronics have separate supplies |
 | Wooden chassis, castor, two breadboards | Holds it together |
+
+<p align="center"><img src="images/robot_wiring.jpg" width="520" alt="The wired robot from above: cells, motor driver, Pico, optocouplers and sonars"><br><sub>The wired robot. Cells and the red motor driver on the left, the green Pico at the top, the optocouplers in the middle and a pair of sonar eyes at the bottom right.</sub></p>
 
 <p align="center"><img src="images/robot_layout.svg" width="760" alt="Top view of the robot with sensor positions"></p>
 
@@ -150,6 +154,8 @@ The numbers are also in [data/calibration.csv](data/calibration.csv).
 
 This was the hardest part, and the method changed several times. The start is random, so the robot knows nothing except the size of the pocket.
 
+<p align="center"><a href="videos/localisation_test.mp4"><img src="images/localisation_test.gif" width="340" alt="The robot turning on the spot on the practice field"></a><br><sub>A test of finding the position. 5× speed. <a href="videos/localisation_test.mp4">Real-time video</a></sub></p>
+
 ### How the final version works
 
 **1. Scan.** The robot turns a full circle while pinging three sonars in turn, one every 35 ms. It keeps the nearest echo in each 10° slice. The gap matters: pinging faster picked up echoes from the previous ping.
@@ -211,6 +217,8 @@ return best;
 [`navigation_look`](firmware/navigation_look) skips the scan. It turns 45° at a time and squares up as soon as both front sonars see one flat wall 15 to 45 cm away. In five logged runs it reached T1 in 23.6 to 36.3 s, more evenly than scanning (11.7 to 61.2 s), but it failed to find its position once in six tries.
 
 ## Following the line
+
+<p align="center"><a href="videos/line_following.mp4"><img src="images/line_following.gif" width="620" alt="The robot following a taped loop with sharp bends"></a><br><sub>Most of a lap of a practice loop, seen from above. 5× speed. <a href="videos/line_following.mp4">Real-time video</a></sub></p>
 
 The two infrared sensors sit side by side, about 1.5 cm apart, so both are over the tape when the robot is centred.
 
@@ -280,7 +288,9 @@ The robot also stops itself if the front sonar reads under 8 cm twice, if it mak
 
 [`ring_race`](firmware/ring_race) drives laps between the inner and outer walls of a ring. It works out the wheel speeds for a circle of 58 cm radius, then corrects them with the side sonars, trusting the outer wall 70% and the inner wall 30%. The target speed is 40 cm/s.
 
-We have no logged laps for it, so there are no results to show here.
+We have no logged laps for it, so there are no results to show here. The clip below is a separate test of following a wall in a corridor.
+
+<p align="center"><a href="videos/wall_following.mp4"><img src="images/wall_following.gif" width="300" alt="The robot driving along a corridor wall"></a><br><sub>Following a corridor wall. 3× speed. <a href="videos/wall_following.mp4">Real-time video</a></sub></p>
 
 ## Limits
 
@@ -334,5 +344,5 @@ hardware/              wiring tables, parts and the breadboard pages we built fr
 data/                  measurements as CSV, plus the robot's logs
 analysis/              scripts that draw every graph and diagram here
 images/                photos, graphs and circuit diagrams
-videos/                clips of the robot
+videos/                four clips of the robot in real time, without sound
 ```
