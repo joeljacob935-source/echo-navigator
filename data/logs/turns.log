@@ -1,0 +1,29 @@
+360 degree turn calibration
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 27 Nov 18:10
+TURN +360 deg DONE  left 3051  right -1902  diff 24  each wheel 50.3 cm by the encoders  (5.3 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.2      617    -388     0    71    3  white white
+       20.0     1208    -759     0    71    0  white white
+IR!    29.4     1774   -1116    -2    57    5  white BLACK
+       30.0     1814   -1140     0    58    3  white BLACK
+IR!    30.3     1827   -1150    -3    59    0  white white
+       40.0     2417   -1516     3    64    0  white white
+       50.0     3028   -1894    13    22    0  white white
+  = 360.5 deg by the encoders
+
+######## 27 Nov 18:12
+TURN +360 deg DONE  left 3916  right -2457  diff 5  each wheel 64.8 cm by the encoders  (6.8 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.2      604    -393   -21    71    4  white white
+       20.2     1222    -764     5    57    0  white white
+IR!    27.9     1683   -1060    -4    69    1  white BLACK
+IR!    28.7     1733   -1089     0    66    6  white white
+       30.1     1818   -1143    -1    70    1  white white
+       40.1     2420   -1518     3    65    0  white white
+       50.3     3030   -1909    -8    77    1  white white
+IR!    59.5     3592   -2256     1    72    0  white BLACK
+       60.1     3630   -2282    -2    65    2  white BLACK
+IR!    60.4     3643   -2290    -2    72    0  white white
+  = 360.6 deg by the encoders

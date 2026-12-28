@@ -1,0 +1,187 @@
+Line following tests, starting at T1
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 28 Nov 03:54
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.9s] line found after 11.0 cm
+[7.0s] on the line -> follow
+[7.0s] line follow start
+
+######## 28 Nov 03:58
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.3s] line found after 13.6 cm
+[7.3s] on the line -> follow
+[7.3s] line follow start
+[28.6s] line lost for 1.5 s -> stop
+[28.7s] line follow end after 21.4 s
+
+######## 28 Nov 04:01
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.9s] line found after 11.8 cm
+[6.9s] on the line -> follow
+[6.9s] line follow start
+[29.9s] wall ahead 5.9 cm -> stop
+[30.0s] line follow end after 23.1 s
+
+######## 28 Nov 04:04
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.0s] line found after 13.0 cm
+[7.1s] on the line -> follow
+[7.1s] line follow start
+[29.4s] end: left turn found the line -> finish
+[29.6s] line follow end after 22.5 s
+[29.8s] finish: turn 45 right, drive to the wall
+
+######## 28 Nov 04:06
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.9s] line found after 11.2 cm
+[7.1s] on the line -> follow
+[7.1s] line follow start
+[28.9s] end: left turn found the line -> finish
+[29.0s] line follow end after 22.0 s
+[29.3s] finish: turn 45 right, drive to the wall
+[37.4s] touching the wall
+[37.4s] wall reached (touching)
+
+######## 28 Nov 04:09
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.9s] line found after 10.8 cm
+[6.8s] on the line -> follow
+[6.8s] line follow start
+  lost at 75 cm, 7.4 s
+  lost at 77 cm, 7.6 s
+  lost at 78 cm, 7.7 s
+  lost at 80 cm, 8.1 s
+  lost at 86 cm, 8.8 s
+  lost at 142 cm, 14.3 s
+  lost at 142 cm, 14.5 s
+  lost at 143 cm, 14.7 s
+  lost at 144 cm, 14.9 s
+  lost at 144 cm, 15.1 s
+  lost at 146 cm, 15.3 s
+  lost at 148 cm, 15.7 s
+[26.6s] lost at 182 cm (19.8 s) -> turn left
+  lost at 182 cm, 19.8 s
+[26.7s] end: left turn found the line at 183 cm -> follow it to its end
+  lost at 183 cm, 19.9 s
+[27.0s] end of the line at 185 cm
+[27.1s] line follow end after 20.3 s, 185 cm along the line
+[27.3s] finish: turn 45 right, drive to the wall
+
+######## 28 Nov 04:11
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.1s] BLOCKED in TURN +90 deg (pushing on something / wheel stuck)
+
+######## 28 Nov 04:15
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.1s] line found after 12.9 cm
+[7.1s] on the line -> follow
+[7.1s] line follow start
+  lost at 72 cm, 6.5 s
+  lost at 74 cm, 6.7 s
+  lost at 75 cm, 6.9 s
+  lost at 77 cm, 7.2 s
+  lost at 78 cm, 7.4 s
+  lost at 79 cm, 7.6 s
+  lost at 80 cm, 7.7 s
+  lost at 82 cm, 8.1 s
+  lost at 83 cm, 8.2 s
+  lost at 85 cm, 8.4 s
+  lost at 85 cm, 8.5 s
+  lost at 87 cm, 8.7 s
+  lost at 87 cm, 8.8 s
+  lost at 89 cm, 9.1 s
+  lost at 140 cm, 14.0 s
+  lost at 141 cm, 14.2 s
+  lost at 142 cm, 14.4 s
+  lost at 143 cm, 14.6 s
+  lost at 143 cm, 14.7 s
+[26.0s] lost at 180 cm (18.9 s) -> turn left
+  lost at 180 cm, 18.9 s
+  lost at 180 cm, 19.1 s
+[28.3s] end: left turn found the line at 185 cm -> follow it to its end
+  lost at 190 cm, 21.9 s
+[29.3s] end of the line at 193 cm
+[29.4s] line follow end after 22.3 s, 193 cm along the line
+[29.6s] finish: turn 45 right, drive to the wall
+
+######## 28 Nov 04:38
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.1s] line found after 12.7 cm
+[7.4s] on the line -> follow
+[7.4s] line follow start
+[21.5s] lost at 174 cm (14.1 s) -> turn left
+[24.7s] wall ahead 6.5 cm -> stop
+[24.8s] line follow end after 17.4 s, 180 cm along the line
+
+######## 28 Nov 04:43
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.2s] line found after 13.3 cm
+[5.5s] on the line -> follow
+[5.5s] line follow start
+[19.6s] end: lost the line at 165 cm (14.1 s) -> finish
+[19.7s] line follow end after 14.2 s, 165 cm along the line
+[20.0s] finish: turn 100 left, drive to the wall
+[27.9s] touching the wall
+[27.9s] wall reached (touching)
+
+######## 28 Nov 04:46
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.2s] line found after 16.5 cm
+[7.1s] on the line -> follow
+[7.1s] line follow start
+[22.6s] end: lost the line at 170 cm (15.4 s) -> finish
+[22.7s] line follow end after 15.6 s, 170 cm along the line
+[22.9s] finish: turn 100 left, drive to the wall
+[29.1s] touching the wall
+[29.1s] wall reached (touching)
+
+######## 28 Nov 09:56
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[2.5s] line found after 6.6 cm
+[7.5s] on the line -> follow
+[7.5s] line follow start
+[10.9s] line lost (1.5 s) -> stop
+[11.0s] line follow end after 3.5 s, 21 cm along the line
+
+######## 28 Nov 10:06
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[5.9s] line found after 21.3 cm
+[9.0s] BLOCKED in AXLE ONTO LINE (pushing on something / wheel stuck)
+
+######## 28 Nov 10:07
+[0.0s] to the line: turn right
+[2.5s] line found after 6.6 cm
+[6.9s] on the line -> follow
+[6.9s] line follow start
+[18.5s] wall ahead 4.9 cm -> stop
+[18.6s] line follow end after 11.7 s, 93 cm along the line
+
+######## 28 Nov 13:03
+line test from T1 (facing up)
+[0.0s] ---- line test ----
+[0.0s] to the line: turn right
+[3.0s] line found after 5.6 cm
+[7.3s] on the line -> follow
+[7.3s] line follow start
+[21.1s] line lost (1.5 s) -> stop
+[21.2s] line follow end after 13.8 s, 130 cm along the line

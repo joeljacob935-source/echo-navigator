@@ -1,0 +1,61 @@
+Wheel speed test, wheels in the air (counts per second)
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 27 Nov 14:44
+  left 936 c/s   right 992 c/s
+  left 932 c/s   right 988 c/s
+  left 932 c/s   right 988 c/s
+  left 933 c/s   right 989 c/s
+  left 932 c/s   right 988 c/s
+  left 932 c/s   right 989 c/s
+  left 932 c/s   right 989 c/s
+  left 932 c/s   right 988 c/s
+RESULT full speed: left 932 c/s (42 rpm), right 988 c/s (45 rpm); left is -5.7% vs right
+== MATCHED FULL: both wheels held at 885 counts/s ==
+  left 919 c/s (pwm 238)   right 953 c/s (pwm 220)
+  left 898 c/s (pwm 235)   right 868 c/s (pwm 224)
+  left 891 c/s (pwm 236)   right 868 c/s (pwm 227)
+  left 874 c/s (pwm 238)   right 872 c/s (pwm 229)
+  left 894 c/s (pwm 237)   right 887 c/s (pwm 228)
+  left 894 c/s (pwm 237)   right 887 c/s (pwm 228)
+  left 890 c/s (pwm 237)   right 875 c/s (pwm 230)
+  left 890 c/s (pwm 237)   right 890 c/s (pwm 229)
+  left 891 c/s (pwm 237)   right 891 c/s (pwm 229)
+  left 890 c/s (pwm 237)   right 872 c/s (pwm 230)
+  left 876 c/s (pwm 239)   right 889 c/s (pwm 229)
+  left 877 c/s (pwm 239)   right 884 c/s (pwm 230)
+  left 897 c/s (pwm 237)   right 896 c/s (pwm 228)
+  left 894 c/s (pwm 237)   right 891 c/s (pwm 229)
+  left 890 c/s (pwm 238)   right 894 c/s (pwm 229)
+  left 894 c/s (pwm 238)   right 876 c/s (pwm 231)
+  left 895 c/s (pwm 238)   right 885 c/s (pwm 230)
+  left 894 c/s (pwm 238)   right 890 c/s (pwm 229)
+  left 894 c/s (pwm 238)   right 876 c/s (pwm 231)
+  left 894 c/s (pwm 238)   right 895 c/s (pwm 229)
+RESULT MATCHED FULL: left 885 c/s, right 885 c/s, difference 0.0%   avg pwm left 238 right 229
+== MATCHED HALF: both wheels held at 442 counts/s ==
+  left 867 c/s (pwm 71)   right 879 c/s (pwm 63)
+  left 357 c/s (pwm 104)   right 372 c/s (pwm 86)
+  left 393 c/s (pwm 116)   right 379 c/s (pwm 103)
+  left 416 c/s (pwm 122)   right 405 c/s (pwm 109)
+  left 431 c/s (pwm 124)   right 440 c/s (pwm 109)
+  left 425 c/s (pwm 126)   right 442 c/s (pwm 109)
+  left 441 c/s (pwm 125)   right 450 c/s (pwm 108)
+  left 443 c/s (pwm 125)   right 437 c/s (pwm 108)
+  left 449 c/s (pwm 123)   right 443 c/s (pwm 107)
+  left 429 c/s (pwm 126)   right 428 c/s (pwm 109)
+  left 443 c/s (pwm 124)   right 445 c/s (pwm 108)
+  left 428 c/s (pwm 126)   right 449 c/s (pwm 107)
+  left 447 c/s (pwm 124)   right 442 c/s (pwm 109)
+  left 448 c/s (pwm 124)   right 450 c/s (pwm 107)
+  left 447 c/s (pwm 124)   right 445 c/s (pwm 107)
+  left 447 c/s (pwm 125)   right 443 c/s (pwm 106)
+RESULT MATCHED HALF: left 442 c/s, right 442 c/s, difference -0.1%   avg pwm left 124 right 107
+Done. Press BOOTSEL to run again.
+
+######## 27 Nov 14:59
+RESULT full speed: left 880 c/s (40 rpm), right 992 c/s (45 rpm); left is -11.3% vs right
+== MATCHED FULL: both wheels held at 836 counts/s ==
+RESULT MATCHED FULL: left 835 c/s, right 835 c/s, difference 0.0%   avg pwm left 237 right 221
+== MATCHED HALF: both wheels held at 418 counts/s ==
+RESULT MATCHED HALF: left 418 c/s, right 418 c/s, difference -0.1%   avg pwm left 122 right 102

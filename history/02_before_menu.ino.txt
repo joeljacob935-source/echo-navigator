@@ -1,0 +1,394 @@
+/*
+ * Two-breadboard robot -- Raspberry Pi Pico H + 4 x 4N25 + L298N (HW-095) + HC-SR04
+ *
+ * Board:  Tools > Board > "Raspberry Pi Pico" (arduino-pico core by Earle Philhower)
+ * Wiring: hardware/wiring_pages/radar_breadboard_wiring.html (two-breadboard version)
+ *   (the old direct-drive sketch is LineFollowerDirect)
+ *
+ *   GP21 -> opto 1 -> IN1 \  OUT1/OUT2 -> LEFT motor
+ *   GP20 -> opto 2 -> IN2 /
+ *   GP19 -> opto 3 -> IN3 \  OUT3/OUT4 -> RIGHT motor
+ *   GP18 -> opto 4 -> IN4 /
+ *   ENA, ENB and 5V-EN jumper caps ON. Speed = PWM on the IN pins.
+ *   Pico GND and battery GND are separate (the optos isolate them).
+ *
+ *   Three HC-SR04s, each ECHO through 1k with 2k to GND (keeps it under 3.3 V):
+ *     LEFT  side : TRIG <- GP17, ECHO -> GP16
+ *     FRONT      : TRIG <- GP28, ECHO -> GP22
+ *     RIGHT side : TRIG <- GP27, ECHO -> GP26
+ *   Left IR OUT -> GP6     Right IR OUT -> GP2
+ *
+ * The optos are emitter followers, so they do NOT invert: GP HIGH -> IN HIGH.
+ *
+ * Pick what the sketch does with MODE, then open Serial Monitor at 115200 baud.
+ */
+
+const int MODE_MOTOR_TEST = 0;   // each wheel forward and reverse -- wheels in the air!
+const int MODE_SENSORS    = 1;   // motors off, prints IR sensors and all three distances
+const int MODE_FOLLOW     = 2;   // follow the black tape
+const int MODE_WALL       = 3;   // keep a set distance from a wall on one side
+const int MODE = MODE_WALL;
+
+const uint8_t LEFT_INA_PIN  = 21;  // IN1  -> OUT1/OUT2 (left motor)
+const uint8_t LEFT_INB_PIN  = 20;  // IN2
+const uint8_t RIGHT_INA_PIN = 19;  // IN3  -> OUT3/OUT4 (right motor)
+const uint8_t RIGHT_INB_PIN = 18;  // IN4
+const uint8_t LEFT_TRIG_PIN  = 17;  // left-side HC-SR04
+const uint8_t LEFT_ECHO_PIN  = 16;
+const uint8_t FRONT_TRIG_PIN = 28;  // front HC-SR04
+const uint8_t FRONT_ECHO_PIN = 22;
+const uint8_t RIGHT_TRIG_PIN = 27;  // right-side HC-SR04
+const uint8_t RIGHT_ECHO_PIN = 26;
+const uint8_t LEFT_IR_PIN   = 6;   // GP6
+const uint8_t RIGHT_IR_PIN  = 2;   // GP2
+
+// Both motors are mounted mirrored on this chassis, so both are flipped.
+// If a wheel turns backwards when it should go forward, flip its flag.
+const bool LEFT_REVERSED  = true;
+const bool RIGHT_REVERSED = true;
+
+// Most TCRT5000 modules output HIGH over black.
+const int BLACK = HIGH;
+
+// The 4N25 switches slowly, so keep PWM slow.
+const uint32_t PWM_FREQ = 500;
+const int PWM_MAX = 255;
+
+// ---------------- wall following ----------------
+// Which side the HC-SR04 faces. +1 = wall on the RIGHT, -1 = wall on the LEFT.
+const int WALL_SIDE = -1;
+const float WALL_TARGET_CM = 30.0;   // distance to keep from the wall
+const float WALL_KP = 3.0;           // steering per cm away from the target
+const float WALL_KD = 1.9;           // steering per cm/s the distance is changing (stops the snaking)
+const float WALL_DEADBAND_CM = 1.0;  // ignore errors this small
+const float WALL_SMOOTH = 0.5;       // 0..1, how much of each new reading to trust (lower = smoother)
+const int WALL_STEER_MAX = 41;       // most the two wheel speeds may differ from base
+const int WALL_BASE = 135;           // both wheels when exactly on target (25% slower than 180)
+const int WALL_MIN_WHEEL = 100;      // never drive a wheel slower than this (it would stall)
+const float WALL_LOST_CM = 90.0;     // further than this = no wall (gap or outside corner)
+const int WALL_SEARCH_OUTER = 125;   // no wall: slow, wide curve toward the wall side
+const int WALL_SEARCH_INNER = 103;
+const float FRONT_TURN_CM = 30.0;    // wall this close ahead -> pivot away from the side wall
+const int FRONT_PIVOT = 150;         // wheel speed for that pivot
+
+// ---------------- line following ----------------
+// Speed modes, switched with the BOOTSEL button (slow -> medium -> fast -> slow).
+//   base  = both wheels on a straight
+//   turn  = outer wheel in a turn
+//   pivot = how fast the inner wheel reverses in a turn
+//   brake = ms of hard braking when a turn starts after a straight
+struct SpeedMode { const char *name; int base, turn, pivot, brake; };
+const SpeedMode SPEED_MODES[] = {
+  { "slow",   160, 200, 190, 0  },
+  { "medium", 185, 200, 190, 30 },
+  { "fast",   215, 200, 190, 50 },
+};
+const int SPEED_MODE_COUNT = 3;
+int speedMode = 0;            // starts in slow on every power-up
+
+int BASE_SPEED, TURN_SPEED, PIVOT_BACK, BRAKE_MS;
+
+void applySpeedMode() {
+  const SpeedMode &m = SPEED_MODES[speedMode];
+  BASE_SPEED = m.base;
+  TURN_SPEED = m.turn;
+  PIVOT_BACK = m.pivot;
+  BRAKE_MS = m.brake;
+}
+
+// A stalled gear motor needs more push to start than to keep turning, so each
+// time a wheel starts from rest or changes direction it gets full power briefly.
+const int KICK_MS = 40;
+int lastLeft = 0;
+int lastRight = 0;
+
+// Which way the robot last turned. When both sensors land on black (a sharp
+// corner), it keeps turning that way. The track is a loop, so it never stops.
+int lastTurn = 0;                 // -1 = left, 1 = right, 0 = none yet
+bool onStraight = true;           // true while both sensors see white
+
+// speed: -255 (full reverse) .. 0 (stop) .. 255 (full forward)
+// EN is capped on, so speed is PWM on one IN pin while the other is LOW.
+void driveOne(uint8_t inA, uint8_t inB, int speed, bool reversed) {
+  if (reversed) speed = -speed;
+  speed = constrain(speed, -PWM_MAX, PWM_MAX);
+  if (speed >= 0) {
+    analogWrite(inA, speed);
+    analogWrite(inB, 0);
+  } else {
+    analogWrite(inA, 0);
+    analogWrite(inB, -speed);
+  }
+}
+
+bool needsKick(int last, int next) {
+  return next != 0 && (last == 0 || (last > 0) != (next > 0));
+}
+
+void setMotors(int left, int right) {
+  bool kickL = needsKick(lastLeft, left);
+  bool kickR = needsKick(lastRight, right);
+  if (kickL || kickR) {
+    driveOne(LEFT_INA_PIN,  LEFT_INB_PIN,
+             kickL ? (left > 0 ? PWM_MAX : -PWM_MAX) : left, LEFT_REVERSED);
+    driveOne(RIGHT_INA_PIN, RIGHT_INB_PIN,
+             kickR ? (right > 0 ? PWM_MAX : -PWM_MAX) : right, RIGHT_REVERSED);
+    delay(KICK_MS);
+  }
+  driveOne(LEFT_INA_PIN,  LEFT_INB_PIN,  left,  LEFT_REVERSED);
+  driveOne(RIGHT_INA_PIN, RIGHT_INB_PIN, right, RIGHT_REVERSED);
+  lastLeft = left;
+  lastRight = right;
+}
+
+void stopMotors() {
+  setMotors(0, 0);   // all IN pins LOW -> both motors coast
+}
+
+// Active brake: both IN pins of a motor HIGH (EN capped on) shorts the motor.
+void brakeMotors(int ms) {
+  analogWrite(LEFT_INA_PIN, PWM_MAX);
+  analogWrite(LEFT_INB_PIN, PWM_MAX);
+  analogWrite(RIGHT_INA_PIN, PWM_MAX);
+  analogWrite(RIGHT_INB_PIN, PWM_MAX);
+  delay(ms);
+  lastLeft = 0;      // wheels are stopped, so the next move gets its kick
+  lastRight = 0;
+}
+
+bool leftOnBlack()  { return digitalRead(LEFT_IR_PIN)  == BLACK; }
+bool rightOnBlack() { return digitalRead(RIGHT_IR_PIN) == BLACK; }
+
+// Distance in cm from one HC-SR04, or -1 if there was no echo (nothing in range).
+// The sensors are only ever pinged one at a time, so they never hear each other.
+float readDistanceCm(uint8_t trig, uint8_t echo) {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  unsigned long us = pulseIn(echo, HIGH, 25000);   // 25 ms ~ 4 m
+  if (us == 0) return -1;
+  return us / 58.0;
+}
+
+float leftCm()  { return readDistanceCm(LEFT_TRIG_PIN,  LEFT_ECHO_PIN); }
+float frontCm() { return readDistanceCm(FRONT_TRIG_PIN, FRONT_ECHO_PIN); }
+float rightCm() { return readDistanceCm(RIGHT_TRIG_PIN, RIGHT_ECHO_PIN); }
+
+// Median of three readings of the wall-side sensor throws away the odd bad echo. 999 = no echo.
+float sideCm() { return WALL_SIDE > 0 ? rightCm() : leftCm(); }
+float wallDistanceCm() {
+  float a = sideCm(); delay(10);
+  float b = sideCm(); delay(10);
+  float c = sideCm();
+  if (a < 0) a = 999;
+  if (b < 0) b = 999;
+  if (c < 0) c = 999;
+  return max(min(a, b), min(max(a, b), c));
+}
+
+void runFor(const char *label, int left, int right, int ms) {
+  Serial.println(label);
+  setMotors(left, right);
+  delay(ms);
+  stopMotors();
+  delay(800);
+}
+
+void motorTest() {
+  runFor("Left forward",  200, 0, 2000);
+  runFor("Left reverse", -200, 0, 2000);
+  runFor("Right forward",  0, 200, 2000);
+  runFor("Right reverse",  0, -200, 2000);
+  runFor("Both forward", 200, 200, 2000);
+  runFor("Spin left",   -180, 180, 1500);
+  runFor("Spin right",   180, -180, 1500);
+}
+
+void printSensors() {
+  Serial.print("left: ");
+  Serial.print(leftOnBlack() ? "BLACK" : "white");
+  Serial.print("   right: ");
+  Serial.print(rightOnBlack() ? "BLACK" : "white");
+  const char *names[3] = {"   left sonar: ", "   front: ", "   right: "};
+  float d[3];
+  d[0] = leftCm();  delay(30);
+  d[1] = frontCm(); delay(30);
+  d[2] = rightCm();
+  for (int i = 0; i < 3; i++) {
+    Serial.print(names[i]);
+    if (d[i] < 0) Serial.print("no echo");
+    else { Serial.print(d[i], 1); Serial.print(" cm"); }
+  }
+  Serial.println();
+  delay(150);
+}
+
+void followLine() {
+  bool l = leftOnBlack();
+  bool r = rightOnBlack();
+  digitalWrite(LED_BUILTIN, l || r);       // LED on = a sensor sees the tape
+
+  if (l && r) {
+    // Both on black: mid-corner. Keep pivoting the way we were turning.
+    if (lastTurn < 0)      setMotors(-PIVOT_BACK, TURN_SPEED);
+    else if (lastTurn > 0) setMotors(TURN_SPEED, -PIVOT_BACK);
+    else                   setMotors(BASE_SPEED, BASE_SPEED);
+    return;
+  }
+
+  if ((l || r) && onStraight && BRAKE_MS > 0) {
+    brakeMotors(BRAKE_MS);                 // corner coming in fast: shed speed first
+  }
+  onStraight = !(l || r);
+
+  if (l) {
+    setMotors(-PIVOT_BACK, TURN_SPEED);    // tape drifted left -> pivot left
+    lastTurn = -1;
+  } else if (r) {
+    setMotors(TURN_SPEED, -PIVOT_BACK);    // tape drifted right -> pivot right
+    lastTurn = 1;
+  } else {
+    setMotors(BASE_SPEED, BASE_SPEED);     // tape is between the sensors
+  }
+}
+
+// Keep WALL_TARGET_CM from the wall: too far -> steer toward it, too close -> away.
+// Steering = KP x (how far off) + KD x (how fast it is getting further off).
+// The KD part eases off before it reaches the target, so it doesn't overshoot.
+float wallFiltered = -1;          // smoothed distance; -1 = no wall seen yet
+unsigned long wallLastMs = 0;
+
+void followWall() {
+  float d = wallDistanceCm();
+  delay(10);
+  float ahead = frontCm();                 // -1 = nothing ahead
+  int left, right;
+  if (ahead > 0 && ahead < FRONT_TURN_CM) {
+    // Wall ahead (inside corner): pivot on the spot away from the side wall.
+    left  = WALL_SIDE > 0 ? -FRONT_PIVOT : FRONT_PIVOT;
+    right = -left;
+    wallFiltered = -1;
+    digitalWrite(LED_BUILTIN, HIGH);
+  } else if (d > WALL_LOST_CM) {
+    // No wall in range (gap or outside corner): slow, wide curve toward the wall side.
+    left  = WALL_SIDE > 0 ? WALL_SEARCH_OUTER : WALL_SEARCH_INNER;
+    right = WALL_SIDE > 0 ? WALL_SEARCH_INNER : WALL_SEARCH_OUTER;
+    wallFiltered = -1;                     // start fresh when the wall comes back
+    digitalWrite(LED_BUILTIN, HIGH);       // LED on = no wall
+  } else {
+    unsigned long now = millis();
+    float rate = 0;                        // cm/s, + = moving away from the wall
+    if (wallFiltered < 0) {
+      wallFiltered = d;
+    } else {
+      float prev = wallFiltered;
+      wallFiltered += WALL_SMOOTH * (d - wallFiltered);
+      float dt = (now - wallLastMs) / 1000.0f;
+      if (dt > 0) rate = (wallFiltered - prev) / dt;
+    }
+    wallLastMs = now;
+
+    float error = wallFiltered - WALL_TARGET_CM;   // + = too far from the wall
+    if (fabs(error) < WALL_DEADBAND_CM) error = 0;
+    float u = WALL_KP * error + WALL_KD * rate;
+    int steer = constrain((int)u, -WALL_STEER_MAX, WALL_STEER_MAX) * WALL_SIDE;
+    left  = max(WALL_BASE + steer, WALL_MIN_WHEEL);   // steer > 0 turns right
+    right = max(WALL_BASE - steer, WALL_MIN_WHEEL);
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+  setMotors(left, right);
+
+  // Live readout for the Serial Monitor (USB + battery together is safe with the optos).
+  static unsigned long lastPrint = 0;
+  if (millis() - lastPrint > 250) {
+    lastPrint = millis();
+    Serial.print("wall ");
+    if (d >= 999) Serial.print("no echo"); else { Serial.print(d, 1); Serial.print(" cm"); }
+    Serial.print("   front ");
+    if (ahead < 0) Serial.print("no echo"); else { Serial.print(ahead, 1); Serial.print(" cm"); }
+    Serial.print("   left ");
+    Serial.print(left);
+    Serial.print("   right ");
+    Serial.println(right);
+  }
+}
+
+// Blink the LED n times (1 = slow, 2 = medium, 3 = fast).
+void blinkMode(int n) {
+  for (int i = 0; i < n; i++) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(150);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(150);
+  }
+}
+
+// BOOTSEL pressed -> stop, switch to the next speed mode, blink it, carry on.
+bool bootselWasDown = false;
+unsigned long lastPressMs = 0;
+
+void checkSpeedButton() {
+  bool down = BOOTSEL;
+  if (down && !bootselWasDown && millis() - lastPressMs > 300) {
+    lastPressMs = millis();
+    speedMode = (speedMode + 1) % SPEED_MODE_COUNT;
+    applySpeedMode();
+    stopMotors();
+    Serial.print("Speed mode: ");
+    Serial.println(SPEED_MODES[speedMode].name);
+    delay(300);
+    blinkMode(speedMode + 1);
+    delay(300);
+  }
+  bootselWasDown = down;
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LEFT_INA_PIN, OUTPUT);
+  pinMode(LEFT_INB_PIN, OUTPUT);
+  pinMode(RIGHT_INA_PIN, OUTPUT);
+  pinMode(RIGHT_INB_PIN, OUTPUT);
+  pinMode(LEFT_TRIG_PIN, OUTPUT);
+  pinMode(LEFT_ECHO_PIN, INPUT);
+  pinMode(FRONT_TRIG_PIN, OUTPUT);
+  pinMode(FRONT_ECHO_PIN, INPUT);
+  pinMode(RIGHT_TRIG_PIN, OUTPUT);
+  pinMode(RIGHT_ECHO_PIN, INPUT);
+  pinMode(LEFT_IR_PIN, INPUT);
+  pinMode(RIGHT_IR_PIN, INPUT);
+  analogWriteFreq(PWM_FREQ);
+  analogWriteRange(PWM_MAX);
+  applySpeedMode();
+  stopMotors();
+
+  // Time to put the robot down.
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(500);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(500);
+  }
+  Serial.print("Robot, mode ");
+  Serial.println(MODE);
+  if (MODE == MODE_FOLLOW) {
+    delay(300);
+    blinkMode(speedMode + 1);              // show the starting speed mode
+  }
+}
+
+void loop() {
+  if (MODE == MODE_MOTOR_TEST) {
+    motorTest();
+  } else if (MODE == MODE_SENSORS) {
+    printSensors();
+  } else if (MODE == MODE_WALL) {
+    followWall();
+  } else {
+    checkSpeedButton();
+    followLine();
+  }
+}

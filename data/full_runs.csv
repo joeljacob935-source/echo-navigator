@@ -1,0 +1,14 @@
+time_ist,sketch,at_t1_s,line_found_s,follow_start_s,follow_end_s,line_cm,total_s,outcome
+28 Nov 04:21,v42 (scan),35.6,40.0,44.1,65.4,189,71.3,touched the wall near T2
+28 Nov 04:36,v43 (scan),52.6,56.6,61.2,78.5,182,84.4,touched the wall near T2
+28 Nov 04:52,v44 (scan),38.5,41.4,46.3,60.4,177,67.1,touched the wall near T2
+28 Nov 07:45,v45 (scan),24.3,28.9,33.2,53.2,184,70.8,last wall not detected
+28 Nov 07:48,v45 (scan),11.7,17.7,21.8,39.4,166,56.1,touched the wall near T2
+28 Nov 09:01,v47 (scan),61.2,65.2,70.0,86.8,181,89.4,touched the wall near T2
+28 Nov 09:46,look,23.6,28.8,33.1,41.7,68,41.7,lost the line
+28 Nov 12:20,v47 (scan),,,,,,13.8,localisation failed
+28 Nov 12:22,look,28.3,33.2,37.4,46.7,68,46.7,lost the line
+28 Nov 13:00,look,31.3,35.8,40.3,50.4,78,50.4,lost the line
+28 Nov 15:27,look,,,,,,26.3,localisation failed
+28 Nov 15:27,look,27.6,32.1,36.6,,,,log ends while following
+28 Nov 16:05,look,36.3,41.0,45.5,,,,log ends while following

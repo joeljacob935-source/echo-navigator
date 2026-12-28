@@ -1,0 +1,310 @@
+Localise and drive to T1
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 27 Nov 22:21
+---- run 1 since power-up (5 s) ----
+start readings: front 16.9  left 35.3  right 18.6
+ABORTED: fault
+took 3.3 s
+---- run 1 since power-up (5 s) ----
+start readings: front 61.0  left 132.6  right 16.6
+open side 30 deg wide at 285 -> bottom wall at 105 (start frame)
+fit: square -44 (plateau -50) rms 12.2  sweep mins L 16.2 F 8.4 R 27.2
+POSE x 38.3  y 27.0  heading 145
+go to: centre -> (50.1, 86.4)  turn -134  drive 60.6
+finished
+took 25.2 s
+---- run 2 since power-up (40 s) ----
+start readings: front 152.7  left 90.2  right 18.5
+open side 90 deg wide at 25 -> bottom wall at 205 (start frame)
+fit: square -38 (plateau -52) rms 12.9  sweep mins L 7.1 F 6.2 R 19.8
+POSE x 100.7  y 33.6  heading 138
+go to: centre -> (63.9, 82.8)  turn -175  drive 61.5
+finished
+took 24.1 s
+---- run 3 since power-up (73 s) ----
+start readings: front 50.2  left 23.0  right 61.0
+open side 90 deg wide at 135 -> bottom wall at 315 (start frame)
+fit: square -41 (plateau -40) rms 10.1  sweep mins L 44.1 F 13.5 R 48.5
+POSE x 61.4  y 31.5  heading 142
+go to: centre -> (55.0, 83.6)  turn -149  drive 52.5
+finished
+took 21.5 s
+---- run 1 since power-up (5 s) ----
+start readings: front 999.0  left 16.9  right 16.3
+ABORTED: fault
+took 3.4 s
+
+######## 28 Nov 01:38
+T1 run requested over USB
+---- run 1 since power-up (19 s) ----
+start readings: front 83.5  left 80.9  right 34.3
+  nudged forward 8 cm
+open side 90 deg wide at 225 -> bottom wall at 45 (start frame)
+fit: square -40 (plateau -45) rms 12.0  sweep mins L 72.2 F 10.2 R 16.3
+POSE x 34.6  y 29.2  heading 141
+POSE (fit): x 34.6 cm   y 29.2 cm   heading 141 (180 = facing the bottom wall)
+pair square 1: 33 pairs, slope -0.163, square at -19.1 of -28.6 -> now L 14.1 R 12.5 = -0.9 deg off
+square to bottom: front 13.3 -> y 31.3  sides R 22.8 L 76.1 -> x 33.0 (fit said 34.6, 29.2)
+pair square 1: 33 pairs, slope -0.151, square at -9.8 of -28.3 -> now L 69.7 R 67.8 = -2.3 deg off
+line up: facing 90, front 68.5 (expected 68.3) -> drive 20.2
+pair: no single flat wall ahead (L 106.3 R 49.4)
+falling back to the sweep
+align 1: lowest 49.4 at -34 -> square, now reads 50.6
+  correction 2.3
+  y from the bottom wall: 24.8 (was 31.3)
+straight up: 59.7 cm from y 24.8
+ARRIVED: drop corner should be on T1
+finished
+took 59.2 s
+
+######## 28 Nov 01:40
+T1 run requested over USB
+---- run 2 since power-up (146 s) ----
+start readings: front 90.4  left 22.1  right 71.0
+  nudged forward 8 cm
+open side 90 deg wide at  5 -> bottom wall at 185 (start frame)
+fit: square -6 (plateau -74) rms 11.4  sweep mins L 12.8 F 6.5 R 15.9
+POSE x 95.6  y 27.5  heading 107
+pair square 1: 35 pairs, slope -0.273, square at -12.9 of -29.3 -> now L 10.5 R 8.8 = -1.2 deg off
+square to bottom: front 9.6 -> y 27.6  sides R 83.6 L 16.2 -> x 93.3 (fit said 95.6, 27.5)
+pair square 1: 33 pairs, slope -0.184, square at -7.6 of -28.4 -> now L 79.7 R 76.8 = -8.2 deg off
+pair square 2: 32 pairs, slope -0.171, square at -15.2 of -28.6 -> now L 79.4 R 77.7 = -1.2 deg off
+line up: facing 270, front 78.3 (expected 75.3) -> drive 43.3
+pair square 1: 17 pairs, slope -0.179, square at -2.9 of -28.2 -> now L 39.3 R 37.4 = -2.3 deg off
+  correction 3.3
+  y from the bottom wall: 35.4 (was 27.6)
+straight up: 49.1 cm from y 35.4
+ARRIVED: drop corner should be on T1
+finished
+took 70.9 s
+
+######## 28 Nov 01:56
+fast square failed -> slow fit
+fit: square -75 (plateau -3) rms 13.1  sweep mins L 24.2 F 12.9 R 17.2
+POSE x 33.0  y 34.1  heading 176
+go to: centre -> (48.9, 87.4)  turn -159  drive 55.6
+ARRIVED (by odometry): drop corner should be on the target
+finished
+took 28.6 s
+T1 run requested over USB
+---- run 1 since power-up (8 s) ----
+start readings: front 36.7  left 37.5  right 95.5
+open side 90 deg wide at 125 -> bottom wall at 305 (start frame)
+pair sweep: square at -35.0 is outside the sweep -> again from there
+pair sweep: slope 0.035 cm/deg not believable (16 pairs)
+pair sweep: slope -0.028 cm/deg not believable (18 pairs)
+fast square failed -> slow fit
+fit: square -49 (plateau -62) rms 12.7  sweep mins L 32.9 F 25.7 R 20.8
+POSE x 32.4  y 45.2  heading 149
+go to: centre -> (48.2, 88.2)  turn -129  drive 45.8
+ARRIVED (by odometry): drop corner should be on the target
+finished
+took 43.0 s
+
+######## 28 Nov 02:18
+---- run 1 since power-up (76 s) ----
+[0.4s] room check 0: front 29.6 / 62.3  left 57.5  right 87.8
+[0.4s]   room to spin: OK
+[2.6s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[2.6s] ABORTED: fault
+[2.6s] took 2.6 s
+---- run 1 since power-up (8 s) ----
+[0.5s] room check 0: front 24.3 / 145.9  left 55.7  right 160.8
+[0.5s]   room to spin: OK
+[2.6s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[2.6s] ABORTED: fault
+[2.6s] took 2.6 s
+
+######## 28 Nov 02:21
+T1 run requested over USB
+---- run 2 since power-up (161 s) ----
+[0.5s] room check 0: front 22.4 / -1.0  left 37.1  right 92.7
+[0.5s]   room to spin: OK
+[5.7s] scan done
+[5.8s] open side 90 deg wide at 195 -> bottom wall at 15 (start frame)
+[13.3s] fit: square -71 (plateau -39) rms 13.8  sweep mins L 20.4 F 16.2 R 21.5
+[13.3s] POSE x 31.3  y 34.3  heading 171
+[15.5s] pair: no single flat wall ahead (L 91.4 R 115.5)
+[16.5s] pair: no single flat wall ahead (L 113.4 R -1.0)
+[18.4s] pair: no single flat wall ahead (L -1.0 R -1.0)
+[18.4s] pair could not lock on facing 90 -> other side wall
+[25.7s] pair square 1: 17 pairs, slope -0.193, square at -25.6 of -28.6 -> now L 20.6 R 19.8 = 4.2 deg off
+[28.9s] pair square 2: 17 pairs, slope -0.148, square at -21.3 of -28.3 -> now L 22.8 R 22.4 = 6.3 deg off
+[32.0s] pair square 3: 18 pairs, slope -0.190, square at -20.7 of -28.5 -> now L 25.0 R 21.8 = -9.9 deg off
+[32.3s] pair: best after 3 rounds L 25.0 R 21.8
+[32.3s] side wall square: wall 270, try 1
+[32.3s] line up: facing 270, front 23.4 (expected 13.3) -> drive -11.6
+[33.4s]   y from the bottom wall: 31.2 (was 34.3)
+[38.3s] straight up: 53.3 cm from y 31.2
+[40.8s] finished
+[40.8s] took 40.8 s
+
+######## 28 Nov 02:23
+T1 run requested over USB
+---- run 1 since power-up (8 s) ----
+[0.5s] room check 0: front 21.8 / -1.0  left 130.3  right 18.5
+[0.5s]   room to spin: OK
+[6.2s] scan done: nearest wall at 125 (30.3 cm)
+[11.3s] BLOCKED in TURN -235 deg (pushing on something / wheel stuck)
+[11.3s] ABORTED: fault
+[11.3s] took 11.3 s
+
+######## 28 Nov 02:26
+T1 run requested over USB
+---- run 1 since power-up (14 s) ----
+[0.5s] room check 0: front 57.2 / -1.0  left 53.4  right 113.6
+[0.5s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[2.6s] BLOCKED in REAR CLEARANCE (pushing on something / wheel stuck)
+[2.6s]   nudge blocked -- carrying on
+[4.7s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[4.7s] ABORTED: fault
+[4.7s] took 4.7 s
+
+######## 28 Nov 02:31
+---- run 1 since power-up (56 s) ----
+[0.5s] room check 0: front 43.7 / -1.0  left 54.4  right 418.3
+[0.5s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[2.7s] BLOCKED in REAR CLEARANCE (pushing on something / wheel stuck)
+[2.7s]   nudge blocked -- carrying on
+[4.8s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[4.8s] ABORTED: fault
+[4.8s] took 4.8 s
+
+######## 28 Nov 02:33
+T1 run requested over USB
+---- run 1 since power-up (21 s) ----
+[0.4s] room check 0: front 31.7 / 33.9  left 42.2  right 68.8
+[0.4s]   room to spin: OK
+[5.8s] scan done: nearest wall at 355 (48.5 cm)
+[6.7s] pair: no single flat wall ahead (L 68.8 R 30.6)
+[7.8s] pair: no single flat wall ahead (L 96.3 R 17.2)
+[9.8s] pair: no single flat wall ahead (L 145.8 R 19.2)
+[12.7s] pair: no single flat wall ahead (L 128.0 R 112.6)
+[13.8s] pair: no single flat wall ahead (L 123.9 R 16.3)
+[15.7s] pair: no single flat wall ahead (L 113.2 R 91.0)
+[18.7s] pair: no single flat wall ahead (L 92.1 R -1.0)
+[20.0s] pair: no single flat wall ahead (L -1.0 R 134.2)
+[21.9s] pair start: L 70.4 R 71.1 = 12.1 deg off
+[25.5s] pair stop 1: square predicted at -17.4, stopped at -17.9 -> L 69.7 R 69.4 = 6.4 deg off
+[28.1s] pair stop 2: square predicted at -14.8, stopped at -16.6 -> L 72.3 R 69.6 = -7.2 deg off
+[31.0s] pair stop 3: square predicted at -17.9, stopped at -17.7 -> L 72.2 R 69.7 = -6.0 deg off
+[31.0s] pair: not square after 3 tries -> not accepted
+[33.8s] pair start: L 18.2 R 18.9 = 11.8 deg off
+[37.4s] pair sweep 1: square at -39.5 (outside the sweep) -> next start 9.6
+[39.6s] pair stop 2: square predicted at -7.0, stopped at -9.3 -> L 17.7 R 17.2 = 6.0 deg off
+[41.7s] pair stop 3: square predicted at -8.3, stopped at -9.2 -> L 18.2 R 16.3 = -2.9 deg off
+[41.7s] pair: not square after 3 tries -> not accepted
+[42.8s] pair start: L 18.5 R 18.5 = 8.6 deg off
+[46.3s] pair sweep 1: square at -39.9 (outside the sweep) -> next start 8.3
+[48.5s] pair stop 2: square predicted at -6.3, stopped at -9.3 -> L 19.7 R 16.6 = -9.4 deg off
+[51.6s] pair stop 3: square predicted at -18.7, stopped at -18.6 -> L 19.1 R 17.2 = -2.2 deg off
+[51.8s] square: front 18.2  left 24.8  right 76.6
+[51.8s] -> facing the BOTTOM wall: x 85.6  y 36.2
+[57.4s] pair start: L 71.9 R 69.6 = -4.8 deg off
+[59.6s] pair stop 1: square predicted at -6.8, stopped at -8.8 -> L 72.7 R 69.8 = -8.2 deg off
+[63.1s] pair stop 2: square predicted at -25.7, stopped at -25.7 -> L 71.4 R 69.7 = -1.7 deg off
+[63.1s] turned to the LEFT wall, front 70.6
+[63.1s] line up: front 70.6 -> drive 35.6 (target reading 35.0)
+[65.5s] y from the bottom wall: 38.7
+[70.5s] straight up 45.8 cm
+[72.7s] finished
+[72.7s] took 72.7 s
+
+######## 28 Nov 02:59
+---- run 1 since power-up (8 s) ----
+[0.5s] room check 0: front 27.2 / -1.0  left 36.3  right 90.1
+[0.5s]   room to spin: OK
+[5.8s] scan done: nearest wall at 265 (43.5 cm)
+[8.2s] pair start: L 116.3 R 109.8 = -26.7 deg off
+[12.4s] pair sweep 1: no usable fit -> retry
+[16.2s] pair sweep 2: no usable fit -> retry
+[20.0s] pair sweep 3: no usable fit -> retry
+[20.0s] pair: not square after 3 tries -> not accepted
+[22.3s] pair start: L 76.7 R 74.7 = -3.2 deg off
+[25.9s] pair sweep 1: no usable fit -> retry
+[28.8s] pair stop 2: square predicted at -13.7, stopped at -13.0 -> L 73.5 R 74.1 = 11.9 deg off
+[32.2s] pair stop 3: square predicted at -26.3, stopped at -26.1 -> L 74.4 R 71.2 = -9.9 deg off
+[32.2s] pair: not square after 3 tries -> not accepted
+[34.5s] pair start: L 18.2 R 15.9 = -4.8 deg off
+[36.7s] pair stop 1: square predicted at -7.2, stopped at -8.8 -> L 17.1 R 16.6 = 5.2 deg off
+[36.9s] square: front 16.9  left 23.0  right 76.9
+[36.9s] -> facing the BOTTOM wall: x 86.6  y 34.9
+[42.6s] pair start: L 72.4 R 71.6 = 3.4 deg off
+[45.7s] pair stop 1: square predicted at -20.8, stopped at -20.4 -> L 73.0 R 71.0 = -3.3 deg off
+[45.7s] turned to the LEFT wall, front 72.0
+[45.7s] line up: front 72.0 -> drive 37.0 (target reading 35.0)
+[47.9s] y from the bottom wall: 36.6
+[52.9s] straight up 47.9 cm
+[55.2s] finished
+[55.2s] took 55.2 s
+
+######## 28 Nov 02:54
+T1 run requested over USB
+---- run 2 since power-up (94 s) ----
+[0.4s] room check 0: front 15.9 / 20.1  left 23.9  right 56.9
+[0.4s]   wall ahead -> back up 16 cm
+[2.5s] BLOCKED in BACK UP (pushing on something / wheel stuck)
+[2.5s]   blocked while making room -> unstick 6 cm the other way and look again
+[3.9s] room check 1: front 10.8 / 138.7  left 21.1  right 30.6
+[3.9s]   wall ahead -> back up 21 cm
+[6.4s] room check 2: front 44.7 / 50.0  left 81.4  right 35.9
+[6.4s]   room to spin: OK
+[11.7s] scan done: nearest wall at 285 (40.3 cm)
+[13.9s] pair: no single flat wall ahead (L -1.0 R 24.9)
+[16.2s] pair: no single flat wall ahead (L 142.4 R 55.7)
+[18.6s] pair: no single flat wall ahead (L 169.0 R 124.4)
+[20.9s] pair: no single flat wall ahead (L 50.3 R 26.3)
+[20.9s] no wall could be squared AND identified
+[20.9s] localise FAILED
+[20.9s] took 20.9 s
+---- run 3 since power-up (137 s) ----
+[0.4s] room check 0: front 26.3 / 156.0  left 31.1  right 59.4
+[0.4s]   room to spin: OK
+[5.8s] scan done: nearest wall at 325 (40.1 cm)
+[7.2s] pair: no single flat wall ahead (L 230.2 R 43.5)
+[9.5s] pair start: L 72.4 R 63.4 = -37.1 deg off
+[14.1s] pair sweep 1: no usable fit -> retry
+[18.1s] pair sweep 2: square at -43.7 (outside the sweep) -> next start 4.6
+[21.6s] pair sweep 3: no usable fit -> retry
+[21.6s] pair: not square after 3 tries -> not accepted
+[24.0s] pair start: L 110.7 R 107.5 = -9.9 deg off
+[27.6s] pair sweep 1: no usable fit -> retry
+[30.2s] pair stop 2: square predicted at 5.8, stopped at -8.7 -> L 110.1 R 106.7 = -11.0 deg off
+[34.0s] pair sweep 3: no usable fit -> retry
+[34.0s] pair: not square after 3 tries -> not accepted
+[36.3s] pair start: L 28.7 R 24.3 = -16.4 deg off
+[40.1s] pair stop 1: square predicted at -22.4, stopped at -22.5 -> L 26.9 R 24.8 = -3.2 deg off
+[40.3s] square: front 25.9  left 35.6  right 118.8
+[40.3s] -> facing the LEFT wall: x 43.9  y 45.1
+[40.3s] line up: front 25.9 -> drive -9.1 (target reading 35.0)
+[41.4s] y from the bottom wall: 44.5
+[46.3s] straight up 40.0 cm
+
+######## 28 Nov 03:04
+---- run 1 since power-up (98 s) ----
+[0.4s] room check 0: front 30.6 / 96.0  left 32.4  right 78.9
+[0.4s]   room to spin: OK
+[7.5s] scan done: nearest wall at 355 (43.1 cm)
+[8.4s] pair: no single flat wall ahead (L 94.2 R 29.6)
+[10.8s] pair start: L 114.1 R 118.7 = 31.5 deg off
+[10.8s] pair: wall too far (114.1 cm) -> skip
+[13.2s] pair: no single flat wall ahead (L 104.0 R 132.7)
+[15.6s] pair: no single flat wall ahead (L -1.0 R 76.9)
+[15.6s] no wall could be squared AND identified
+[15.6s] localise FAILED
+[15.6s] took 15.6 s
+T1 run requested over USB
+---- run 1 since power-up (8 s) ----
+[0.4s] room check 0: front 15.6 / 15.2  left 28.6  right 70.6
+[0.4s]   wall ahead -> back up 17 cm
+[2.4s] room check 1: front 30.4 / 31.4  left 27.4  right 72.7
+[2.4s]   room to spin: OK
+[9.5s] scan done: nearest wall at 35 (43.1 cm)
+[10.8s] pair: no single flat wall ahead (L 127.4 R 78.8)
+[13.2s] pair: no single flat wall ahead (L 399.3 R 40.9)
+[15.6s] pair: no single flat wall ahead (L 150.6 R 101.6)
+[18.0s] pair: no single flat wall ahead (L 92.9 R -1.0)
+[18.0s] no wall could be squared AND identified
+[18.0s] localise FAILED
+[18.0s] took 18.0 s

@@ -1,0 +1,34 @@
+Runs that stopped themselves because a wheel was not turning
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 28 Nov 08:53
+---- run 1 since power-up (13 s) ----
+[0.4s] room check 0: front 71.4 / 80.6  left 17.8  right 107.3
+[0.4s]   wall LEFT (17.8): turn -90, move 22 cm
+[4.5s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[4.5s]   blocked while making room -> unstick 6 cm the other way and look again
+[6.7s] BLOCKED in UNSTICK (pushing on something / wheel stuck)
+[7.2s] room check 1: front 25.7 / 37.6  left 80.9  right 43.2
+[7.2s]   room to spin: OK
+[10.7s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[10.7s] ABORTED: fault
+[10.7s] took 10.8 s
+
+######## 28 Nov 11:00
+[9.5s] BLOCKED in UNSTICK (pushing on something / wheel stuck)
+[12.8s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[12.8s] ABORTED: fault
+[12.8s] took 12.8 s
+T1 run requested over USB
+[2.6s] BLOCKED in REAR CLEARANCE (pushing on something / wheel stuck)
+[5.1s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[5.1s] ABORTED: fault
+[5.1s] took 5.1 s
+---- run 1 since power-up (7 s) ----
+[0.5s] room check 0: front 123.9 / 131.7  left 139.8  right 30.4
+[0.5s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[2.6s] BLOCKED in REAR CLEARANCE (pushing on something / wheel stuck)
+[2.6s]   nudge blocked -- carrying on
+[5.1s] BLOCKED in TURN -90 deg (pushing on something / wheel stuck)
+[5.1s] ABORTED: fault
+[5.1s] took 5.1 s

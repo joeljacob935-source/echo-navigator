@@ -1,0 +1,212 @@
+360 degree sonar scans and the first localisation runs (one table row per 10 degrees)
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 27 Nov 18:43
+SCAN 360 DONE  left 3836  right -2406  diff 6  each wheel 63.5 cm by the encoders  (8.9 s)
+samples 415
+dir  nearest (start frame, clockwise from where it started facing)
+0	43.0
+10	43.7
+20	54.9
+30	53.8
+40	52.0
+50	50.4
+60	16.3
+70	15.9
+80	13.2
+90	12.9
+100	12.9
+110	13.2
+120	14.6
+130	16.2
+140	16.6
+150	12.2
+160	9.8
+170	6.8
+180	5.2
+190	3.3
+200	3.3
+210	4.9
+220	9.1
+230	5.2
+240	3.3
+250	3.6
+260	4.3
+270	16.3
+280	17.9
+290	16.3
+300	50.2
+310	50.1
+320	98.8
+330	57.8
+340	57.2
+350	54.8
+no clearly open side; using the farthest 90 deg window, avg 57 cm
+open side: 90 deg wide, centre at 5  -> bottom wall at 185
+Moving: TURN -175 deg
+TURN -175 deg DONE  left -1906  right 1204  diff -10  each wheel 31.7 cm by the encoders  (3.7 s)
+  = -179.6 deg by the encoders, about -176.6 deg real
+Moving: TURN -40 deg
+TURN -40 deg DONE  left -469  right 294  diff 1  each wheel 7.8 cm by the encoders  (1.4 s)
+  = -44.0 deg by the encoders, about -41.0 deg real
+Moving: SQUARE SWEEP
+SQUARE SWEEP DONE  left 842  right -536  diff -11  each wheel 14.0 cm by the encoders  (2.4 s)
+sweep: lowest 2.0 cm between 65 and 77 deg -> square at 71
+Moving: TURN -8 deg
+TURN -8 deg DONE  left -152  right 90  diff 9  each wheel 2.4 cm by the encoders  (0.9 s)
+  = -13.9 deg by the encoders, about -10.9 deg real
+square: front 31.7  right 135.2  left 20.1
+x check: 144.7 vs 89.7  (DISAGREE - using the nearer wall)
+POSE: x 89.7 cm   y 49.2 cm   heading 180 (facing the bottom wall)
+GO TO (61, 100): turn 151 deg, drive 58.3 cm
+Moving: TURN +151 deg
+TURN +151 deg DONE  left 1658  right -1036  diff 9  each wheel 27.4 cm by the encoders  (2.9 s)
+  = 155.4 deg by the encoders, about 152.4 deg real
+Moving: DRIVE TO TARGET
+DRIVE TO TARGET DONE  left 3534  right 2230  diff -15  each wheel 58.7 cm by the encoders  (3.8 s)
+ARRIVED (by odometry)
+
+######## 27 Nov 19:13
+room check: front 999.0  left 125.2  right 999.0
+  room to spin: OK
+SCAN 360 DONE  left 3840  right -2417  diff -7  each wheel 63.7 cm by the encoders  (9.0 s)
+samples 210
+dir  nearest (start frame, clockwise from where it started facing)
+0	5.6
+10	7.5
+20	5.9
+30	7.1
+40	7.2
+50	7.1
+60	6.5
+70	5.5
+80	5.9
+90	7.5
+100	9.5
+110	11.2
+120	5.2
+130	8.8
+140	87.5
+150	83.7
+160	82.4
+170	81.0
+180	80.6
+190	80.5
+200	80.8
+210	82.6
+220	85.2
+230	87.2
+240	129.4
+250	115.9
+260	116.5
+270	88.4
+280	83.6
+290	82.5
+300	81.4
+310	26.6
+320	23.0
+330	10.5
+340	8.4
+350	9.4
+no clearly open side; using the farthest 90 deg window, avg 97 cm
+open side: 90 deg wide, centre at 255  -> bottom wall at 75
+TURN +74 deg DONE  left 835  right -528  diff -5  each wheel 13.9 cm by the encoders  (1.7 s)
+  = 78.7 deg by the encoders, about 75.7 deg real
+TURN -40 deg DONE  left -463  right 291  diff -0  each wheel 7.7 cm by the encoders  (1.4 s)
+  = -43.5 deg by the encoders, about -40.5 deg real
+SQUARE SWEEP DONE  left 861  right -551  diff -16  each wheel 14.4 cm by the encoders  (2.3 s)
+sweep: lowest 5.9 cm between 12 and 71 deg -> square at 42
+TURN -40 deg DONE  left -471  right 288  diff 13  each wheel 7.7 cm by the encoders  (1.4 s)
+  = -43.7 deg by the encoders, about -40.7 deg real
+square: front 9.1  right 16.3  left 26.6
+x check: 25.8 vs 83.2  (DISAGREE - using the nearer wall)
+POSE: x 25.8 cm   y 26.6 cm   heading 180 (facing the bottom wall)
+GO TO (61, 100) with the drop corner: centre stops at (48.2, 88.2), turn -160 deg, drive 65.5 cm
+TURN -160 deg DONE  left -1751  right 1098  diff 3  each wheel 29.0 cm by the encoders  (3.5 s)
+  = -164.4 deg by the encoders, about -161.4 deg real
+DRIVE TO TARGET DONE  left 3971  right 2494  diff 1  each wheel 65.8 cm by the encoders  (4.1 s)
+ARRIVED (by odometry): drop corner should be on the target
+
+######## 27 Nov 19:55
+room check: front 16.9  left 16.2  right 77.4
+  room to spin: OK
+SCAN 360 DONE  left 3835  right -2410  diff -1  each wheel 63.5 cm by the encoders  (8.9 s)
+samples 207
+dir  nearest (start frame, clockwise from where it started facing)
+0	16.6
+10	16.6
+20	18.6
+30	19.2
+40	22.1
+50	50.6
+60	73.3
+70	74.2
+80	76.5
+90	127.6
+100	126.4
+110	94.6
+120	126.2
+130	96.8
+140	71.9
+150	70.5
+160	66.8
+170	66.5
+180	65.5
+190	65.5
+200	66.1
+210	66.8
+220	68.4
+230	71.0
+240	23.1
+250	9.8
+260	8.4
+270	8.1
+280	8.1
+290	7.8
+300	9.1
+310	12.5
+320	16.3
+330	21.5
+340	19.2
+350	17.2
+no clearly open side; using the farthest 90 deg window, avg 96 cm
+open side: 90 deg wide, centre at 105  -> bottom wall at 285
+TURN -75 deg DONE  left -851  right 529  diff 9  each wheel 14.0 cm by the encoders  (2.0 s)
+  = -79.5 deg by the encoders, about -76.5 deg real
+TURN -40 deg DONE  left -467  right 298  diff -7  each wheel 7.8 cm by the encoders  (1.4 s)
+  = -44.2 deg by the encoders, about -41.2 deg real
+SQUARE SWEEP DONE  left 856  right -534  diff 6  each wheel 14.1 cm by the encoders  (2.3 s)
+sweep: lowest 6.2 cm between 41 and 77 deg -> square at 59
+TURN -21 deg DONE  left -265  right 170  diff -6  each wheel 4.4 cm by the encoders  (1.1 s)
+  = -25.2 deg by the encoders, about -22.2 deg real
+square: front 6.2  right 25.4  left 73.7
+x check: 34.9 vs 36.1  (agree)
+POSE: x 35.5 cm   y 23.7 cm   heading 180 (facing the bottom wall)
+GO TO (61, 100) with the drop corner: centre stops at (49.8, 86.6), turn -167 deg, drive 64.6 cm
+TURN -167 deg DONE  left -1820  right 1144  diff -1  each wheel 30.2 cm by the encoders  (3.6 s)
+  = -171.0 deg by the encoders, about -168.0 deg real
+DRIVE TO TARGET DONE  left 3918  right 2464  diff -4  each wheel 64.9 cm by the encoders  (4.1 s)
+ARRIVED (by odometry): drop corner should be on the target
+
+######## 27 Nov 20:19
+room check: front 29.3  left 127.7  right 16.6
+  room to spin: OK
+dir  nearest wall from the robot CENTRE (start frame, clockwise from where it started facing)
+no clearly open side; using the farthest 90 deg window, avg 100 cm
+open side: 90 deg wide, centre at 255  -> bottom wall at 75
+sweep: front lowest 9.5 cm between -35 and -15 deg -> square at -25   sides lowest: left 35.0  right 17.2
+x check: 26.7 vs 74.8  (DISAGREE - using the nearer wall)
+POSE: x 26.7 cm   y 27.0 cm   heading 126 (180 = facing the bottom wall)
+GO TO (61, 100) with the drop corner: centre stops at (48.3, 88.0), turn -106 deg, drive 64.8 cm
+ARRIVED (by odometry): drop corner should be on the target
+
+######## 27 Nov 21:37
+room check: front 26.0  left 17.2  right 135.4
+  room to spin: OK
+dir  nearest wall from the robot CENTRE (start frame, clockwise from where it started facing)
+open side: 30 deg wide, centre at 95  -> bottom wall at 275
+fit: square at -47 (plateau said -47), rms error 11.6 cm, x 43.5 y 25.6
+sweep: front lowest 6.8 cm between -60 and -35 deg -> square at -47   sides lowest: left 62.5  right 30.9
+POSE (fit): x 43.5 cm   y 25.6 cm   heading 148 (180 = facing the bottom wall)
+GO TO (61, 100) with the drop corner: centre stops at (51.1, 85.6), turn -141 deg, drive 60.5 cm
+ARRIVED (by odometry): drop corner should be on the target

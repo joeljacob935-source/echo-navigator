@@ -1,0 +1,111 @@
+1 m straight drive calibration
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 27 Nov 17:46
+STRAIGHT DONE  left 337  right -5  diff 342  = 2.6 cm by the encoders  (15.6 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+
+######## 27 Nov 17:48
+ENCODER FAULT: left 301  right 0  -> RIGHT encoder not counting (plug / C1 C2 / VCC GND)
+
+######## 27 Nov 17:49
+STRAIGHT DONE  left 6545  right 6552  diff -7  = 100.8 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+IR!     6.3      408     414    -6   123  134  white BLACK
+IR!     8.4      541     548    -7   133  136  white white
+       10.1      653     659    -6   121  127  white white
+       20.0     1305    1300     5   101  123  white white
+       30.3     1971    1970     1   108  140  white white
+IR!    37.3     2418    2434   -16   126  132  white BLACK
+IR!    37.7     2443    2459   -16   135  131  white white
+       40.0     2603    2600     3   117  158  white white
+IR!    48.3     3142    3130    12   106  176  BLACK white
+IR!    50.1     3245    3260   -15   159  170  white white
+       50.4     3269    3285   -16   162  163  white white
+IR!    52.3     3391    3400    -9   154  192  BLACK white
+IR!    53.8     3492    3506   -14   159  171  white white
+       60.1     3907    3899     8   147  201  white white
+       70.3     4573    4566     7   106  209  white white
+       80.4     5217    5236   -19   103  139  white white
+       90.2     5854    5874   -20   128  108  white white
+
+######## 27 Nov 17:51
+STRAIGHT DONE  left 6496  right 6526  diff -30  = 100.2 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.1      652     666   -14   129  110  white white
+IR!    18.1     1172    1178    -6   117  103  BLACK white
+IR!    18.9     1226    1229    -3   114  102  white white
+       20.1     1306    1307    -1   112  105  white white
+IR!    23.3     1518    1512     6   106  113  white BLACK
+IR!    24.5     1595    1588     7   108  117  white white
+       30.1     1959    1956     3   104  109  white white
+       40.1     2604    2605    -1   108  116  white white
+       50.1     3255    3254     1   104  119  white white
+       60.1     3902    3903    -1   104  116  white white
+       70.1     4553    4554    -1   106  117  white white
+       80.0     5198    5202    -4   108  119  white white
+       90.4     5874    5874     0   112  116  white white
+
+######## 27 Nov 17:58
+STRAIGHT DONE  left 4278  right 2548  diff 18  = 65.1 cm by the encoders  (15.6 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.1      756     344   180   169  157  white white
+       20.2     1399     746   151   127   99  white white
+       30.0     2040    1134   143   111   64  white white
+       40.3     2703    1542   124   111   79  white white
+       50.2     3335    1945    82   114   81  white white
+       60.3     3981    2350    51   120   71  white white
+
+######## 27 Nov 17:59
+STRAIGHT DONE  left 6536  right 3938  diff -48  = 100.0 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.3      668     405    -9   126   72  white white
+       20.2     1326     788     8   113   72  white white
+       30.1     1974    1180     1   115   74  white white
+       40.2     2634    1578    -4   119   64  white white
+IR!    46.6     3056    1824     6   114   75  BLACK white
+IR!    47.0     3082    1840     5   115   72  white white
+       50.1     3286    1962     5   119   78  white white
+       60.1     3941    2358    -1   119   70  white white
+       70.0     4590    2746    -1   130   74  white white
+       80.1     5252    3143    -3   125   67  white white
+       90.2     5917    3540    -1   145   76  white white
+
+######## 27 Nov 18:01
+STRAIGHT DONE  left 6327  right 3897  diff 124  = 95.5 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.4      687     423    13   109  106  white white
+       20.1     1305     833   -20   116   73  white white
+       30.2     1979    1243     0   121   67  white white
+       40.1     2633    1648     9   115   80  white white
+       50.0     3280    2063    -3   125   72  white white
+       60.0     3936    2472     1   130   74  white white
+       70.3     4607    2895     0   137   78  white white
+       80.0     5255    3292    15   109   76  white white
+       90.0     5907    3707     6   109   84  white white
+
+######## 27 Nov 18:02
+STRAIGHT DONE  left 6571  right 4134  diff -9  = 100.3 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.2      667     424    -7   115   81  white white
+       20.1     1318     831    -4   115   73  white white
+       30.1     1976    1242     0   119   71  white white
+       40.2     2634    1654     1   114   71  white white
+       50.1     3285    2061     4   112   84  white white
+       60.1     3941    2480    -6   116   70  white white
+       70.1     4599    2890    -1   124   70  white white
+       80.2     5256    3304    -2   126   65  white white
+       90.1     5909    3714    -2   130   69  white white
+
+######## 27 Nov 18:04
+STRAIGHT DONE  left 6042  right 3804  diff -13  = 100.2 cm by the encoders  (5.9 s)
+LOG   cm   leftCnt rightCnt  diff  pwmL pwmR  IR-L IR-R
+       10.0      606     378     4   101   97  white white
+       20.1     1205     769   -19   117   60  white white
+       30.2     1826    1144     5   108   67  white white
+       40.4     2442    1530     6   108   81  white white
+       50.1     3024    1903    -5   109   70  white white
+       60.1     3623    2280    -6   118   68  white white
+       70.2     4238    2664    -2   118   60  white white
+       80.1     4840    3037     5   120   67  white white
+       90.2     5445    3420     1   115   66  white white

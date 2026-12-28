@@ -1,0 +1,387 @@
+<title>HC-SR04 on Pico H</title>
+<style>
+  :root {
+    --paper:      #eceee7;
+    --ink:        #1b2019;
+    --muted:      #666e62;
+    --line:       #d3d7cb;
+    --card:       #fbfcf8;
+    --accent:     #1f6f43;
+    --alarm:      #b23c25;
+
+    --w5v:        #b5341f;
+    --wtrig:      #9c6a10;
+    --wecho:      #16707f;
+
+    --board:      #1b3a2a;
+    --boardline:  #37product;
+    --boardline:  #375c47;
+    --silk:       #d6e2d8;
+    --chip:       #2c2f33;
+    --pad:        #c9a233;
+    --sensorpcb:  #1d4675;
+    --sensorline: #35608f;
+    --can:        #9aa1a8;
+    --canin:      #babfc4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #141814;
+      --ink:        #e2e7dd;
+      --muted:      #929a8d;
+      --line:       #2c322c;
+      --card:       #1b201b;
+      --accent:     #52b07c;
+      --alarm:      #e2705a;
+
+      --w5v:        #e2705a;
+      --wtrig:      #d8a63c;
+      --wecho:      #48b3c4;
+
+      --board:      #1e3d2d;
+      --boardline:  #40684f;
+      --silk:       #d6e2d8;
+      --chip:       #34383d;
+      --sensorpcb:  #204d7e;
+      --sensorline: #3c6b9c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#141814; --ink:#e2e7dd; --muted:#929a8d; --line:#2c322c;
+    --card:#1b201b; --accent:#52b07c; --alarm:#e2705a;
+    --w5v:#e2705a; --wtrig:#d8a63c; --wecho:#48b3c4;
+    --board:#1e3d2d; --boardline:#40684f; --silk:#d6e2d8; --chip:#34383d;
+    --sensorpcb:#204d7e; --sensorline:#3c6b9c; --can:#9aa1a8; --canin:#babfc4;
+    --pad:#c9a233;
+  }
+  :root[data-theme="light"] {
+    --paper:#eceee7; --ink:#1b2019; --muted:#666e62; --line:#d3d7cb;
+    --card:#fbfcf8; --accent:#1f6f43; --alarm:#b23c25;
+    --w5v:#b5341f; --wtrig:#9c6a10; --wecho:#16707f;
+    --board:#1b3a2a; --boardline:#375c47; --silk:#d6e2d8; --chip:#2c2f33;
+    --sensorpcb:#1d4675; --sensorline:#35608f; --can:#9aa1a8; --canin:#babfc4;
+    --pad:#c9a233;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 2.75rem 1.25rem 4rem;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .eyebrow {
+    font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 .8rem;
+  }
+  h1 {
+    font-size: 2.1rem; line-height: 1.1; letter-spacing: -.02em;
+    margin: 0 0 .6rem; text-wrap: balance;
+  }
+  .sub { color: var(--muted); max-width: 64ch; margin: 0 0 2rem; }
+  .sub strong { color: var(--ink); font-weight: 600; }
+
+  .hazard {
+    display: grid; grid-template-columns: auto 1fr; gap: 0 1rem;
+    align-items: start;
+    border: 1px solid var(--alarm);
+    border-left-width: 4px;
+    border-radius: 6px;
+    background: var(--card);
+    padding: 1rem 1.15rem;
+    margin: 0 0 2rem;
+  }
+  .hazard .tag {
+    font: 700 11px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--alarm); white-space: nowrap;
+  }
+  .hazard p { margin: 0; font-size: .95rem; }
+  .hazard p + p { margin-top: .5rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: .6rem 1.5rem;
+    align-items: center; margin: 0 0 1rem;
+    font: 500 13px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .chip { display: inline-flex; align-items: center; gap: .45rem; }
+  .swatch { width: 22px; height: 4px; border-radius: 2px; }
+  .legend .conv { color: var(--muted); font-size: 12px; }
+
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-bottom: 2.5rem;
+  }
+  .diagram svg { display: block; min-width: 920px; }
+
+  svg text { font: 500 13px ui-monospace, "SF Mono", Menlo, monospace; fill: var(--ink); }
+  svg .pinlbl  { fill: var(--silk); font-size: 11px; }
+  svg .boardlbl{ fill: var(--silk); font-size: 11px; opacity: .72; }
+  svg .netlbl  { font-size: 12px; }
+  svg .complbl { font-size: 12px; fill: var(--muted); }
+  svg .role    { font-size: 10px; fill: var(--muted); }
+  svg .wire { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  svg .w5v   { stroke: var(--w5v); }
+  svg .wtrig { stroke: var(--wtrig); }
+  svg .wecho { stroke: var(--wecho); }
+  svg .wgnd  { stroke: var(--ink); }
+  svg .dot { fill: var(--ink); }
+  svg .res { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+
+  h2 {
+    font-size: 1.05rem; letter-spacing: .01em;
+    margin: 2.4rem 0 .85rem;
+    padding-bottom: .4rem; border-bottom: 1px solid var(--line);
+  }
+  table {
+    border-collapse: collapse; width: 100%;
+    font-variant-numeric: tabular-nums; font-size: .93rem;
+  }
+  th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+  th {
+    font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  td:first-child {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    white-space: nowrap; font-size: .88rem;
+  }
+  td code, li code, p code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: .88em; background: var(--card);
+    border: 1px solid var(--line); border-radius: 3px;
+    padding: .05em .35em;
+  }
+  .tablewrap { overflow-x: auto; }
+
+  ol.notes { padding-left: 1.3rem; display: grid; gap: .75rem; max-width: 70ch; margin: 0; }
+  ol.notes li::marker { color: var(--accent); font-weight: 700; }
+  ol.notes strong { font-weight: 600; }
+  .warn { color: var(--alarm); font-weight: 600; }
+
+  footer {
+    margin-top: 3rem; padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .85rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Sem 3 · IM Lab · bench sheet</p>
+  <h1>HC-SR04 ultrasonic ranger on a Raspberry Pi Pico H</h1>
+  <p class="sub">Six wires and two resistors. The sensor runs on <strong>5 V from VBUS</strong>,
+    talks out on <strong>GP3</strong>, and answers on <strong>GP2</strong> through a
+    <strong>1 kΩ / 2 kΩ divider</strong> that knocks its 5 V echo pulse down to something
+    the Pico can survive.</p>
+
+  <div class="hazard">
+    <span class="tag">Read first</span>
+    <div>
+      <p>The HC-SR04's ECHO pin swings to <strong>5 V</strong>. Every GPIO on the Pico is
+        <strong>3.3 V maximum</strong>. Wiring ECHO straight to GP2 will damage the pin —
+        sometimes immediately, more often after it has worked for a week and taught you to
+        trust it.</p>
+      <p>The two resistors are the whole fix. Do not skip them, and do not power the sensor
+        from 3V3 to dodge the issue — it goes unreliable or silent below about 4.5 V.</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="chip"><span class="swatch" style="background:var(--w5v)"></span>5 V · VBUS</span>
+    <span class="chip"><span class="swatch" style="background:var(--wtrig)"></span>TRIG · GP3</span>
+    <span class="chip"><span class="swatch" style="background:var(--wecho)"></span>ECHO · GP2</span>
+    <span class="chip"><span class="swatch" style="background:var(--ink)"></span>GND</span>
+    <span class="conv">● = connected &nbsp;·&nbsp; arc hop = crossing only</span>
+  </div>
+
+  <div class="diagram">
+  <svg viewBox="0 0 940 780" role="img" aria-label="Wiring diagram: HC-SR04 ultrasonic sensor connected to a Raspberry Pi Pico H. VCC to VBUS pin 40, GND to GND pin 38, TRIG to GP3 pin 5, and ECHO through a 1 kilohm series resistor to a node that feeds GP2 pin 4, with a 2 kilohm resistor from that node to ground.">
+
+    <!-- ================= Raspberry Pi Pico H ================= -->
+    <rect x="150" y="70" width="60" height="26" rx="3" fill="#6d757c" stroke="var(--boardline)" stroke-width="1.5"/>
+    <rect x="90" y="90" width="170" height="420" rx="10" fill="var(--board)" stroke="var(--boardline)" stroke-width="2"/>
+
+    <rect x="196" y="118" width="28" height="22" rx="4" fill="#4a6b57" stroke="var(--boardline)" stroke-width="1.5"/>
+    <text x="210" y="156" text-anchor="middle" class="boardlbl" font-size="9">BOOTSEL</text>
+
+    <rect x="140" y="250" width="70" height="70" rx="5" fill="var(--chip)" stroke="var(--boardline)" stroke-width="1.5"/>
+    <text x="175" y="290" text-anchor="middle" class="pinlbl">RP2040</text>
+
+    <text x="175" y="372" text-anchor="middle" class="pinlbl" font-size="12">Raspberry Pi</text>
+    <text x="175" y="390" text-anchor="middle" class="pinlbl" font-size="12">Pico H</text>
+    <text x="175" y="60" text-anchor="middle" class="complbl">micro-USB</text>
+
+    <!-- unused pads, left rail (pins 1-20 top to bottom) -->
+    <g fill="var(--pad)" opacity="0.25">
+      <rect x="83" y="100.5" width="14" height="9"/><rect x="83" y="120.5" width="14" height="9"/>
+      <rect x="83" y="140.5" width="14" height="9"/><rect x="83" y="200.5" width="14" height="9"/>
+      <rect x="83" y="220.5" width="14" height="9"/><rect x="83" y="240.5" width="14" height="9"/>
+      <rect x="83" y="260.5" width="14" height="9"/><rect x="83" y="280.5" width="14" height="9"/>
+      <rect x="83" y="300.5" width="14" height="9"/><rect x="83" y="320.5" width="14" height="9"/>
+      <rect x="83" y="340.5" width="14" height="9"/><rect x="83" y="360.5" width="14" height="9"/>
+      <rect x="83" y="380.5" width="14" height="9"/><rect x="83" y="400.5" width="14" height="9"/>
+      <rect x="83" y="420.5" width="14" height="9"/><rect x="83" y="440.5" width="14" height="9"/>
+      <rect x="83" y="460.5" width="14" height="9"/><rect x="83" y="480.5" width="14" height="9"/>
+    </g>
+    <!-- unused pads, right rail (pins 21-40 bottom to top) -->
+    <g fill="var(--pad)" opacity="0.25">
+      <rect x="253" y="120.5" width="14" height="9"/><rect x="253" y="160.5" width="14" height="9"/>
+      <rect x="253" y="180.5" width="14" height="9"/><rect x="253" y="200.5" width="14" height="9"/>
+      <rect x="253" y="220.5" width="14" height="9"/><rect x="253" y="240.5" width="14" height="9"/>
+      <rect x="253" y="260.5" width="14" height="9"/><rect x="253" y="280.5" width="14" height="9"/>
+      <rect x="253" y="300.5" width="14" height="9"/><rect x="253" y="320.5" width="14" height="9"/>
+      <rect x="253" y="340.5" width="14" height="9"/><rect x="253" y="360.5" width="14" height="9"/>
+      <rect x="253" y="380.5" width="14" height="9"/><rect x="253" y="400.5" width="14" height="9"/>
+      <rect x="253" y="420.5" width="14" height="9"/><rect x="253" y="440.5" width="14" height="9"/>
+      <rect x="253" y="460.5" width="14" height="9"/><rect x="253" y="480.5" width="14" height="9"/>
+    </g>
+    <!-- pads we use -->
+    <g fill="var(--pad)">
+      <rect x="83" y="160.5" width="14" height="9"/>
+      <rect x="83" y="180.5" width="14" height="9"/>
+      <rect x="253" y="100.5" width="14" height="9"/>
+      <rect x="253" y="140.5" width="14" height="9"/>
+    </g>
+    <text x="105" y="169" class="pinlbl">GP2 · pin 4</text>
+    <text x="105" y="189" class="pinlbl">GP3 · pin 5</text>
+    <text x="245" y="109" text-anchor="end" class="pinlbl">pin 40 · VBUS</text>
+    <text x="245" y="149" text-anchor="end" class="pinlbl">pin 38 · GND</text>
+
+    <!-- ================= HC-SR04 module ================= -->
+    <text x="710" y="316" text-anchor="middle" class="netlbl" font-size="14">HC-SR04 ultrasonic ranger</text>
+    <rect x="560" y="330" width="300" height="150" rx="6" fill="var(--sensorpcb)" stroke="var(--sensorline)" stroke-width="2"/>
+
+    <circle cx="625" cy="395" r="45" fill="var(--can)" stroke="#70777e" stroke-width="2"/>
+    <circle cx="625" cy="395" r="32" fill="var(--canin)" stroke="#8b9298" stroke-width="1.5"/>
+    <circle cx="625" cy="395" r="4" fill="#70777e"/>
+    <text x="625" y="462" text-anchor="middle" class="boardlbl" font-size="9">T</text>
+
+    <circle cx="795" cy="395" r="45" fill="var(--can)" stroke="#70777e" stroke-width="2"/>
+    <circle cx="795" cy="395" r="32" fill="var(--canin)" stroke="#8b9298" stroke-width="1.5"/>
+    <circle cx="795" cy="395" r="4" fill="#70777e"/>
+    <text x="795" y="462" text-anchor="middle" class="boardlbl" font-size="9">R</text>
+
+    <rect x="695" y="375" width="44" height="38" rx="3" fill="var(--canin)" stroke="#8b9298" stroke-width="1.5"/>
+
+    <!-- header silkscreen + pads -->
+    <text x="620" y="466" text-anchor="middle" class="pinlbl">VCC</text>
+    <text x="680" y="466" text-anchor="middle" class="pinlbl">TRIG</text>
+    <text x="740" y="466" text-anchor="middle" class="pinlbl">ECHO</text>
+    <text x="800" y="466" text-anchor="middle" class="pinlbl">GND</text>
+    <g fill="var(--pad)">
+      <rect x="614" y="475" width="12" height="10"/>
+      <rect x="674" y="475" width="12" height="10"/>
+      <rect x="734" y="475" width="12" height="10"/>
+      <rect x="794" y="475" width="12" height="10"/>
+    </g>
+
+    <!-- ================= wires ================= -->
+    <!-- 5 V: VBUS (pin 40) -> sensor VCC -->
+    <path class="wire w5v" d="M267 105 H520 V530 H620 V485"/>
+    <text x="300" y="97" class="netlbl" fill="var(--w5v)">5 V · VBUS → VCC</text>
+
+    <!-- GND: pin 38 -> bottom bus -> sensor GND, hopping over the 5 V riser -->
+    <path class="wire wgnd" d="M267 145 H460 V300 H510 A10 10 0 0 1 530 300 H900 V720 H740"/>
+    <path class="wire wgnd" d="M800 720 V485"/>
+    <text x="300" y="137" class="netlbl" fill="var(--muted)">GND</text>
+    <text x="862" y="712" text-anchor="middle" class="netlbl" fill="var(--muted)">GND</text>
+
+    <!-- TRIG: GP3 (pin 5) -> sensor TRIG -->
+    <path class="wire wtrig" d="M83 185 H45 V560 H680 V485"/>
+    <text x="150" y="552" class="netlbl" fill="var(--wtrig)">GP3 → TRIG</text>
+
+    <!-- ECHO: sensor -> 1k -> node -> GP2 (pin 4) -->
+    <path class="wire wecho" d="M740 485 V510"/>
+    <path class="wire wecho" d="M740 570 V600 H25 V165 H83"/>
+    <text x="150" y="592" class="netlbl" fill="var(--wecho)">GP2 ← divided ECHO</text>
+    <text x="725" y="592" text-anchor="end" class="netlbl" fill="var(--wecho)">3.3 V node</text>
+
+    <!-- divider legs -->
+    <path class="wire wecho" d="M740 600 V640"/>
+    <path class="wire wgnd" d="M740 700 V720"/>
+
+    <rect x="730" y="510" width="20" height="60" rx="3" class="res"/>
+    <text x="762" y="537" class="complbl">1 kΩ</text>
+    <text x="762" y="553" class="role">series, from ECHO</text>
+
+    <rect x="730" y="640" width="20" height="60" rx="3" class="res"/>
+    <text x="762" y="667" class="complbl">2 kΩ</text>
+    <text x="762" y="683" class="role">node down to GND</text>
+
+    <!-- junctions -->
+    <circle cx="740" cy="600" r="4.5" class="dot"/>
+    <circle cx="740" cy="720" r="4.5" class="dot"/>
+    <circle cx="800" cy="720" r="4.5" class="dot"/>
+  </svg>
+  </div>
+
+  <h2>Wiring list</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Net</th><th>From</th><th>To</th></tr></thead>
+    <tbody>
+      <tr><td>5 V</td><td>Pico <strong>pin 40</strong> · VBUS</td><td>HC-SR04 <strong>VCC</strong></td></tr>
+      <tr><td>GND</td><td>Pico <strong>pin 38</strong> · GND</td><td>HC-SR04 <strong>GND</strong></td></tr>
+      <tr><td>TRIG</td><td>Pico <strong>pin 5</strong> · GP3</td><td>HC-SR04 <strong>TRIG</strong></td></tr>
+      <tr><td>ECHO · series</td><td>HC-SR04 <strong>ECHO</strong></td><td><strong>1 kΩ</strong> → divider node</td></tr>
+      <tr><td>ECHO · sense</td><td>divider node</td><td>Pico <strong>pin 4</strong> · GP2</td></tr>
+      <tr><td>divider leg</td><td>divider node</td><td><strong>2 kΩ</strong> → GND rail</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Bench notes</h2>
+  <ol class="notes">
+    <li><strong>Why VBUS and not 3V3.</strong> VBUS (pin 40) is raw 5 V coming off the USB
+      connector, which is exactly what the sensor wants. It is only live while the Pico is
+      plugged into USB — if you later run the board from a battery on VSYS, VBUS goes dead
+      and the sensor stops. Feed it a separate 5 V supply then, and
+      <span class="warn">tie the two grounds together</span> or nothing works.</li>
+
+    <li><strong>The divider maths.</strong> 5 V × 2 kΩ / (1 kΩ + 2 kΩ) = <strong>3.33 V</strong>,
+      close enough for a 3.3 V input. If you want margin, 1 kΩ / 1.8 kΩ gives 3.21 V. Any
+      roughly 1:2 pair between 1 kΩ and 10 kΩ works — below 1 kΩ you waste current, above
+      10 kΩ the edges get soft and <code>pulseIn</code> starts reading long.</li>
+
+    <li><strong>Build the divider on the breadboard, not in the air.</strong> Both resistors
+      meet at one node; that node is what goes to GP2. Give it its own breadboard row —
+      the commonest wiring mistake here is running the jumper to GP2 from the wrong side of
+      the 1 kΩ, which puts the full 5 V on the pin anyway.</li>
+
+    <li><strong>TRIG needs no divider.</strong> It's an input on the sensor, driven by the
+      Pico. 3.3 V clears the HC-SR04's logic-high threshold comfortably.</li>
+
+    <li><strong>Range limits are physical, not code.</strong> Below about 2 cm the echo
+      returns before the burst finishes and the reading is garbage; past ~4 m nothing comes
+      back and the sketch prints <code>no echo</code>. Aim at something flat and hard —
+      cloth, foam and sharply angled surfaces scatter the pulse and read as out of range.</li>
+
+    <li><strong>Leave ≥ 60 ms between pings</strong> so the previous burst dies out. The
+      sketch uses 100 ms.</li>
+
+    <li><strong>Pin positions vary between boards</strong> — wire by the printed label, not
+      by position in this drawing. On the Pico the labels are on the underside, so check
+      the silkscreen before you commit a jumper.</li>
+  </ol>
+
+  <h2>First run</h2>
+  <ol class="notes">
+    <li>Arduino IDE → <strong>Preferences → Additional Boards Manager URLs</strong>, add
+      <code>https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json</code></li>
+    <li><strong>Boards Manager</strong> → install “Raspberry Pi Pico/RP2040”, then
+      <strong>Tools → Board → Raspberry Pi Pico</strong>.</li>
+    <li>First upload only: hold <strong>BOOTSEL</strong> while plugging in the USB cable, so
+      the Pico appears as a drive. After that the IDE resets it automatically.</li>
+    <li><strong>Serial Monitor at 115200 baud.</strong> Put your hand ~20 cm away and check the
+      number tracks as you move it.</li>
+  </ol>
+
+  <footer>sketch: hcsr04_test/hcsr04_test.ino &nbsp;·&nbsp; TRIG = GP3 &nbsp;·&nbsp; ECHO = GP2 via 1 k / 2 k</footer>
+</div>

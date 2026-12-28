@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600"><title>Robot seen from above with the distances used in the code</title><rect width="1000" height="600" fill="#ffffff"/>
+<text x="40" y="42" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" fill="#191919" font-weight="700">The robot from above</text>
+<text x="40" y="66" font-family="Helvetica Neue,Arial,sans-serif" font-size="14" text-anchor="start" fill="#666666" font-weight="400">Every position is measured from the point midway between the wheels.</text>
+<rect x="168.5" y="184" width="323" height="374" rx="8" fill="#f3f1ea" stroke="#191919" stroke-width="1.6"/>
+<rect x="130.7" y="433.9" width="28" height="112.19999999999999" rx="8" fill="#333333" stroke="#191919" stroke-width="1.6"/>
+<rect x="501.29999999999995" y="433.9" width="28" height="112.19999999999999" rx="8" fill="#333333" stroke="#191919" stroke-width="1.6"/>
+<path d="M160 490H500" stroke="#666666" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="213" y="170" width="64" height="24" rx="8" fill="#cfe0f3" stroke="#191919" stroke-width="1.6"/>
+<text x="245" y="212" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">FRONT 2</text>
+<path d="M245 166L215 114H275Z" fill="#257de0" opacity=".13"/>
+<rect x="383" y="170" width="64" height="24" rx="8" fill="#cfe0f3" stroke="#191919" stroke-width="1.6"/>
+<text x="415" y="212" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">FRONT</text>
+<path d="M415 166L385 114H445Z" fill="#257de0" opacity=".13"/>
+<rect x="158.5" y="362" width="20" height="52" rx="8" fill="#cfe0f3" stroke="#191919" stroke-width="1.6"/>
+<text x="186.5" y="392" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="start" fill="#191919" font-weight="400">LEFT</text>
+<path d="M156.5 388L106.5 360V416Z" fill="#257de0" opacity=".13"/>
+<rect x="481.5" y="362" width="20" height="52" rx="8" fill="#cfe0f3" stroke="#191919" stroke-width="1.6"/>
+<text x="473.5" y="392" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="end" fill="#191919" font-weight="400">RIGHT</text>
+<path d="M503.5 388L553.5 360V416Z" fill="#257de0" opacity=".13"/>
+<circle cx="317.25" cy="218" r="7" fill="#8a6500"/>
+<circle cx="342.75" cy="218" r="7" fill="#8a6500"/>
+<text x="330" y="242" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">2 × IR</text>
+<circle cx="330" cy="490" r="4.6" fill="#191919"/>
+<text x="330" y="512" font-family="Menlo,Consolas,monospace" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">centre (0, 0)</text>
+<path d="M458 226.5h16M466 218.5v16" stroke="#d1322f" stroke-width="3"/>
+<path d="M476 226.5H600" fill="none" stroke="#d1322f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="231.5" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" fill="#191919" font-weight="400">drop point: 15.5 ahead, 8 right</text>
+<text x="608" y="180" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" fill="#191919" font-weight="400">front sonars: 18 ahead, 10 apart</text>
+<text x="608" y="393" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" fill="#191919" font-weight="400">side sonars: 9.5 from the centre</text>
+<text x="608" y="280" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" fill="#191919" font-weight="400">IR pair: 16 ahead, about 1.5 apart</text>
+<text x="608" y="495" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" fill="#191919" font-weight="400">wheels: 7.06 diameter, 20.2 effective track</text>
+<text x="608" y="550" font-family="Helvetica Neue,Arial,sans-serif" font-size="13" text-anchor="start" fill="#666666" font-weight="400">All distances in cm. The sonar positions along</text>
+<text x="608" y="568" font-family="Helvetica Neue,Arial,sans-serif" font-size="13" text-anchor="start" fill="#666666" font-weight="400">the front and sides are drawn approximately.</text></svg>

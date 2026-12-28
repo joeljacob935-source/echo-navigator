@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Line Follower Wiring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --paper:#eceee7; --ink:#1b2019; --muted:#636b5f; --line:#d3d7cb; --card:#fbfcf8; --accent:#1f6f43; --alarm:#b23c25;
+    --bb:#f4f1e8; --bbedge:#cfc9b8; --hole:#8f897a; --trench:#e2ddcf;
+    --pcb:#1b3a2a; --pcbline:#375c47; --silk:#e3ebe4; --chip:#2c2f33; --pad:#c9a233;
+    --drv:#9e2a22; --sink:#26282b; --irpcb:#1d4675; --res:#e4cfa0; --motor:#8d9399;
+    --chassis:#ddd7c6; --chassisedge:#a59d86; --wheel:#2b2d30; --tape:#141414;
+    --w3v3:#c4321f; --wpgnd:#1b2019; --wirl:#a37400; --wirr:#0f7684; --wgp14:#2c5fc7;
+    --wd5v:#df7413; --wdgnd:#6b7a8a; --wbat:#8b2c79; --wena:#6a3fc4; --wenb:#24894a;
+    --win1:#2c5fc7; --win2:#c03a74; --win3:#6f8a00; --win4:#0e7fa8;
+    --wmot:#7a5233; --wmot2:#b0844f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#141814; --ink:#e2e7dd; --muted:#959d90; --line:#2c322c; --card:#1b201b; --accent:#52b07c; --alarm:#e2705a;
+      --bb:#2a2b26; --bbedge:#45463e; --hole:#77736a; --trench:#22231f;
+      --pcb:#1e3d2d; --pcbline:#40684f; --chip:#34383d; --drv:#a8392f; --irpcb:#245290; --res:#c9b383;
+      --chassis:#33352f; --chassisedge:#5d6055; --wheel:#0c0d0e; --tape:#000;
+      --w3v3:#ff6b55; --wpgnd:#e2e7dd; --wirl:#e2b33c; --wirr:#3cc0d0; --wgp14:#6d9bff;
+      --wd5v:#ff9d45; --wdgnd:#9fb0c2; --wbat:#d675c2; --wena:#a888ff; --wenb:#4fcf7e;
+    --win1:#6d9bff; --win2:#f07aa8; --win3:#b5d33c; --win4:#4cc3ee;
+      --wmot:#c08a5e; --wmot2:#e3bb84;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#141814; --ink:#e2e7dd; --muted:#959d90; --line:#2c322c; --card:#1b201b; --accent:#52b07c; --alarm:#e2705a;
+    --bb:#2a2b26; --bbedge:#45463e; --hole:#77736a; --trench:#22231f;
+    --pcb:#1e3d2d; --pcbline:#40684f; --chip:#34383d; --drv:#a8392f; --irpcb:#245290; --res:#c9b383;
+    --chassis:#33352f; --chassisedge:#5d6055; --wheel:#0c0d0e; --tape:#000;
+    --w3v3:#ff6b55; --wpgnd:#e2e7dd; --wirl:#e2b33c; --wirr:#3cc0d0; --wgp14:#6d9bff;
+    --wd5v:#ff9d45; --wdgnd:#9fb0c2; --wbat:#d675c2; --wena:#a888ff; --wenb:#4fcf7e;
+    --win1:#6d9bff; --win2:#f07aa8; --win3:#b5d33c; --win4:#4cc3ee;
+    --wmot:#c08a5e; --wmot2:#e3bb84;
+  }
+  :root[data-theme="light"] {
+    --paper:#eceee7; --ink:#1b2019; --muted:#636b5f; --line:#d3d7cb; --card:#fbfcf8; --accent:#1f6f43; --alarm:#b23c25;
+    --bb:#f4f1e8; --bbedge:#cfc9b8; --hole:#8f897a; --trench:#e2ddcf;
+    --pcb:#1b3a2a; --pcbline:#375c47; --chip:#2c2f33; --drv:#9e2a22; --irpcb:#1d4675; --res:#e4cfa0;
+    --chassis:#ddd7c6; --chassisedge:#a59d86; --wheel:#2b2d30; --tape:#141414;
+    --w3v3:#c4321f; --wpgnd:#1b2019; --wirl:#a37400; --wirr:#0f7684; --wgp14:#2c5fc7;
+    --wd5v:#df7413; --wdgnd:#6b7a8a; --wbat:#8b2c79; --wena:#6a3fc4; --wenb:#24894a;
+    --win1:#2c5fc7; --win2:#c03a74; --win3:#6f8a00; --win4:#0e7fa8;
+    --wmot:#7a5233; --wmot2:#b0844f;
+  }
+
+  body { background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; margin:0; padding:2.5rem 16px 4rem; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  .eyebrow { font:600 11px/1 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 .8rem; }
+  h1 { font-size:2rem; line-height:1.1; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .sub { color:var(--muted); max-width:72ch; margin:0 0 1.5rem; }
+  .sub strong { color:var(--ink); }
+  .hazard { border:1px solid var(--alarm); border-left-width:4px; border-radius:6px; background:var(--card); padding:.9rem 1.1rem; margin:0 0 1.5rem; max-width:72ch; }
+  .hazard b { color:var(--alarm); }
+
+  .legend { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; align-items:center; margin:0 0 1rem; font:500 12.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace; }
+  .chip { display:inline-flex; align-items:center; gap:.45rem; }
+  .swatch { width:22px; height:4px; border-radius:2px; }
+  .legend .conv { color:var(--muted); font-size:12px; flex-basis:100%; }
+
+  .diagram { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow-x:auto; margin-bottom:2rem; }
+  .diagram svg { display:block; width:100%; min-width:1180px; }
+
+  svg text { font:500 12px ui-monospace,"SF Mono",Menlo,monospace; fill:var(--ink); }
+  svg .silk { fill:var(--silk); }
+  svg .pinl { font-size:9px; }
+  svg .bbl { font-size:8px; fill:var(--muted); }
+  svg .rl { font-size:11px; font-weight:700; }
+  svg .zone { font-size:9.5px; letter-spacing:.08em; fill:var(--muted); font-weight:600; }
+  svg .netlbl { font-size:11px; }
+  svg .complbl { font-size:11px; fill:var(--muted); }
+  svg .rval { font-size:8px; fill:#3a3020; font-weight:700; }
+  svg .batl { fill:#fff; font-size:11px; }
+  svg .tapel { fill:#d8d8d8; font-size:8px; letter-spacing:.12em; }
+
+  svg .bb { fill:var(--bb); stroke:var(--bbedge); stroke-width:1.5; }
+  svg .trench { fill:var(--trench); }
+  svg .hole { fill:var(--hole); }
+  svg .railneg, svg .railpos { stroke-width:1.5; }
+  svg .railneg { stroke:#3b6fb6; } svg .railpos { stroke:#c4321f; }
+  svg .pcb { fill:var(--pcb); stroke:var(--pcbline); stroke-width:2; }
+  svg .usb { fill:#8c9196; stroke:var(--pcbline); }
+  svg .chip { fill:var(--chip); }
+  svg .btn { fill:#e8e8e8; }
+  svg .pad { fill:var(--pad); }
+  svg .ic { fill:#202225; stroke:#000; }
+  svg .icdot { fill:#bbb; }
+  svg .leg { fill:#b9bcc0; }
+  svg .band { fill:#d6d9dc; }
+  svg .res { fill:var(--res); stroke:#7a6a48; stroke-width:1; }
+  svg .rleg { stroke:#9a9ea3; stroke-width:2; }
+  svg .rend { fill:#9a9ea3; }
+  svg .drv { fill:var(--drv); stroke:#5e1712; stroke-width:1.5; }
+  svg .sink { fill:var(--sink); }
+  svg .fin { stroke:#4a4d52; stroke-width:2; }
+  svg .screw { fill:#2f7fd0; stroke:#174d84; }
+  svg .jmp { fill:#111; stroke:#555; }
+  svg .jmpoff { fill:none; stroke:#f2d0cc; stroke-width:1.2; stroke-dasharray:3 2; }
+  svg .bat { fill:#3a3f46; stroke:#22262b; stroke-width:1.5; }
+  svg .cell { fill:#d8b84a; stroke:#7d6623; }
+  svg .celll { fill:#3a3020; font-size:9px; font-weight:700; }
+  svg .chassis { fill:var(--chassis); stroke:var(--chassisedge); stroke-width:2; }
+  svg .tape { fill:var(--tape); stroke:var(--muted); stroke-width:.8; }
+  svg .wheel { fill:var(--wheel); }
+  svg .shaft { fill:#b9bcc0; }
+  svg .motor { fill:var(--motor); stroke:#4f555b; }
+  svg .caster { fill:#b9bcc0; stroke:#4f555b; }
+  svg .irpcb { fill:var(--irpcb); stroke:#0f2c50; }
+  svg .irhead { fill:#111; stroke:#444; }
+  svg .irled { fill:#e9eef3; }
+
+  svg .wire { fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  svg .dot { fill:var(--ink); }
+  svg .end { stroke:var(--card); stroke-width:1.2; }
+  svg .w3v3 { stroke:var(--w3v3); } svg circle.w3v3 { fill:var(--w3v3); }
+  svg .wpgnd { stroke:var(--wpgnd); } svg circle.wpgnd { fill:var(--wpgnd); }
+  svg .wirl { stroke:var(--wirl); } svg circle.wirl { fill:var(--wirl); }
+  svg .wirr { stroke:var(--wirr); } svg circle.wirr { fill:var(--wirr); }
+  svg .wgp14 { stroke:var(--wgp14); } svg circle.wgp14 { fill:var(--wgp14); }
+  svg .wd5v { stroke:var(--wd5v); } svg circle.wd5v { fill:var(--wd5v); }
+  svg .wdgnd { stroke:var(--wdgnd); } svg circle.wdgnd { fill:var(--wdgnd); }
+  svg .wbat { stroke:var(--wbat); }
+  svg .wena { stroke:var(--wena); } svg circle.wena { fill:var(--wena); }
+  svg .wenb { stroke:var(--wenb); } svg circle.wenb { fill:var(--wenb); }
+  svg .win1 { stroke:var(--win1); } svg circle.win1 { fill:var(--win1); }
+  svg .win2 { stroke:var(--win2); } svg circle.win2 { fill:var(--win2); }
+  svg .win3 { stroke:var(--win3); } svg circle.win3 { fill:var(--win3); }
+  svg .win4 { stroke:var(--win4); } svg circle.win4 { fill:var(--win4); }
+  svg .wmot { stroke:var(--wmot); } svg .wmot2 { stroke:var(--wmot2); }
+  svg circle.end { stroke:var(--card); }
+
+  h2 { font-size:1.15rem; margin:2.2rem 0 .75rem; }
+  h3 { font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:1.4rem 0 .4rem; }
+  .tbl { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.93rem; min-width:560px; }
+  th, td { text-align:left; padding:.45rem .7rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:600 11.5px/1 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  td:first-child { font-family:ui-monospace,"SF Mono",Menlo,monospace; white-space:nowrap; }
+  td code, li code, p code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.9em; }
+  ol.notes { padding-left:1.2rem; display:grid; gap:.6rem; max-width:72ch; }
+  ol.notes li::marker { color:var(--accent); font-weight:600; }
+  footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+  :root { --wvsys:#d6336c; --wtrg:#7a8a00; --wech:#0b8f8f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wvsys:#ff7aa8; --wtrg:#c4d64a; --wech:#45d6d6; } }
+  :root[data-theme="dark"] { --wvsys:#ff7aa8; --wtrg:#c4d64a; --wech:#45d6d6; }
+  :root[data-theme="light"] { --wvsys:#d6336c; --wtrg:#7a8a00; --wech:#0b8f8f; }
+  svg .wvsys { stroke:var(--wvsys); } svg circle.wvsys { fill:var(--wvsys); }
+  svg .wtrg { stroke:var(--wtrg); } svg circle.wtrg { fill:var(--wtrg); }
+  svg .wech { stroke:var(--wech); } svg circle.wech { fill:var(--wech); }
+  svg .sonar { fill:#1d4675; stroke:#0f2c50; } svg .can { fill:#c4c8cc; stroke:#7d848b; }
+  svg .trenchl { font-size:9px; fill:var(--muted); font-weight:600; letter-spacing:.06em; }
+</style>
+
+</head><body>
+<div class="wrap">
+  <p class="eyebrow">IM Lab · Pico H · 4 × 4N25 · L298N · HC-SR04 · 2 IR</p>
+  <h1>Line follower with 4 optocouplers + ultrasonic: breadboard wiring</h1>
+  <p class="sub">Same board as before, plus four 4N25s across the trench, one per L298N input.
+    <strong>GP15 → IN1, GP14 → IN2</strong> (left motor, OUT1/OUT2) and <strong>GP13 → IN3, GP12 → IN4</strong> (right motor, OUT3/OUT4),
+    each through 220 Ω into an opto LED. Speed is PWM on those four lines, so the <strong>ENA and ENB caps go back ON</strong>.
+    The HC-SR04 sits at the front: <strong>TRIG → GP21</strong>, <strong>ECHO → 1k → GP20</strong> with 2k to GND, powered from the cell pack.
+    IR sensors are unchanged: <strong>left → GP6</strong>, <strong>right → GP2</strong>.</p>
+
+  <div class="hazard"><b>The two grounds are separate again.</b> Pull out the old Pico GND → top-rail wire and the six old GP21–GP16 → L298N wires.
+    The <b>bottom half and bottom rails are the Pico side</b> (cell pack, Pico GND, IR, HC-SR04). The <b>top half and top rails are the driver side</b>
+    (L298N 5V, battery GND). Only light crosses the 4N25s, so never join the two grounds.<br><br>
+    <b>USB in → cell pack off</b>, same as before. Hold the chassis with the wheels in the air for the first power-up.</div>
+
+  <div class="legend">
+    <span class="chip"><span class="swatch" style="background:var(--wvsys)"></span>cell pack + / VSYS</span>
+    <span class="chip"><span class="swatch" style="background:var(--w3v3)"></span>Pico 3V3</span>
+    <span class="chip"><span class="swatch" style="background:var(--wpgnd)"></span>Pico GND</span>
+    <span class="chip"><span class="swatch" style="background:var(--win1)"></span>channel 1: GP15 → IN1</span>
+    <span class="chip"><span class="swatch" style="background:var(--win2)"></span>channel 2: GP14 → IN2</span>
+    <span class="chip"><span class="swatch" style="background:var(--win3)"></span>channel 3: GP13 → IN3</span>
+    <span class="chip"><span class="swatch" style="background:var(--win4)"></span>channel 4: GP12 → IN4</span>
+    <span class="chip"><span class="swatch" style="background:var(--wtrg)"></span>TRIG ← GP21</span>
+    <span class="chip"><span class="swatch" style="background:var(--wech)"></span>ECHO → GP20</span>
+    <span class="chip"><span class="swatch" style="background:var(--wirl)"></span>left IR → GP6</span>
+    <span class="chip"><span class="swatch" style="background:var(--wirr)"></span>right IR → GP2</span>
+    <span class="chip"><span class="swatch" style="background:var(--wd5v)"></span>L298N 5 V</span>
+    <span class="chip"><span class="swatch" style="background:var(--wdgnd)"></span>driver / battery GND</span>
+    <span class="chip"><span class="swatch" style="background:var(--wbat)"></span>12 V battery</span>
+    <span class="chip"><span class="swatch" style="background:linear-gradient(90deg,var(--wmot) 50%,var(--wmot2) 50%)"></span>motor leads</span>
+    <span class="conv">● = connected (round wire end = pushed into that hole) &nbsp;·&nbsp; arc hop = crossing only</span>
+  </div>
+
+  <div class="diagram">
+  <svg viewBox="-56 0 1526 760" role="img" aria-label="Breadboard wiring: Pico H drives four 4N25 optocouplers across the trench into L298N IN1 to IN4, HC-SR04 on GP21 and GP20 with a 1k/2k divider, two IR sensors on GP6 and GP2, cell pack on VSYS">
+    <!-- breadboard: column c at x = 70 + 16(c-1); rows a-e y 368-432, f-j y 480-544; rails 320/336 and 576/592 -->
+    <rect x="48" y="302" width="1032" height="314" rx="8" class="bb"/>
+    <rect x="52" y="446" width="1024" height="18" class="trench"/>
+    <line x1="62" x2="1070" y1="311" y2="311" class="railneg"/>
+    <line x1="62" x2="1070" y1="345" y2="345" class="railpos"/>
+    <line x1="62" x2="1070" y1="567" y2="567" class="railneg"/>
+    <line x1="62" x2="1070" y1="601" y2="601" class="railpos"/>
+    <g class="hole"><rect x="67.5" y="365.5" width="5" height="5"/><rect x="67.5" y="381.5" width="5" height="5"/><rect x="67.5" y="397.5" width="5" height="5"/><rect x="67.5" y="413.5" width="5" height="5"/><rect x="67.5" y="429.5" width="5" height="5"/><rect x="67.5" y="477.5" width="5" height="5"/><rect x="67.5" y="493.5" width="5" height="5"/><rect x="67.5" y="509.5" width="5" height="5"/><rect x="67.5" y="525.5" width="5" height="5"/><rect x="67.5" y="541.5" width="5" height="5"/><rect x="67.5" y="317.5" width="5" height="5"/><rect x="67.5" y="333.5" width="5" height="5"/><rect x="67.5" y="573.5" width="5" height="5"/><rect x="67.5" y="589.5" width="5" height="5"/><rect x="83.5" y="365.5" width="5" height="5"/><rect x="83.5" y="381.5" width="5" height="5"/><rect x="83.5" y="397.5" width="5" height="5"/><rect x="83.5" y="413.5" width="5" height="5"/><rect x="83.5" y="429.5" width="5" height="5"/><rect x="83.5" y="477.5" width="5" height="5"/><rect x="83.5" y="493.5" width="5" height="5"/><rect x="83.5" y="509.5" width="5" height="5"/><rect x="83.5" y="525.5" width="5" height="5"/><rect x="83.5" y="541.5" width="5" height="5"/><rect x="83.5" y="317.5" width="5" height="5"/><rect x="83.5" y="333.5" width="5" height="5"/><rect x="83.5" y="573.5" width="5" height="5"/><rect x="83.5" y="589.5" width="5" height="5"/><rect x="99.5" y="365.5" width="5" height="5"/><rect x="99.5" y="381.5" width="5" height="5"/><rect x="99.5" y="397.5" width="5" height="5"/><rect x="99.5" y="413.5" width="5" height="5"/><rect x="99.5" y="429.5" width="5" height="5"/><rect x="99.5" y="477.5" width="5" height="5"/><rect x="99.5" y="493.5" width="5" height="5"/><rect x="99.5" y="509.5" width="5" height="5"/><rect x="99.5" y="525.5" width="5" height="5"/><rect x="99.5" y="541.5" width="5" height="5"/><rect x="99.5" y="317.5" width="5" height="5"/><rect x="99.5" y="333.5" width="5" height="5"/><rect x="99.5" y="573.5" width="5" height="5"/><rect x="99.5" y="589.5" width="5" height="5"/><rect x="115.5" y="365.5" width="5" height="5"/><rect x="115.5" y="381.5" width="5" height="5"/><rect x="115.5" y="397.5" width="5" height="5"/><rect x="115.5" y="413.5" width="5" height="5"/><rect x="115.5" y="429.5" width="5" height="5"/><rect x="115.5" y="477.5" width="5" height="5"/><rect x="115.5" y="493.5" width="5" height="5"/><rect x="115.5" y="509.5" width="5" height="5"/><rect x="115.5" y="525.5" width="5" height="5"/><rect x="115.5" y="541.5" width="5" height="5"/><rect x="115.5" y="317.5" width="5" height="5"/><rect x="115.5" y="333.5" width="5" height="5"/><rect x="115.5" y="573.5" width="5" height="5"/><rect x="115.5" y="589.5" width="5" height="5"/><rect x="131.5" y="365.5" width="5" height="5"/><rect x="131.5" y="381.5" width="5" height="5"/><rect x="131.5" y="397.5" width="5" height="5"/><rect x="131.5" y="413.5" width="5" height="5"/><rect x="131.5" y="429.5" width="5" height="5"/><rect x="131.5" y="477.5" width="5" height="5"/><rect x="131.5" y="493.5" width="5" height="5"/><rect x="131.5" y="509.5" width="5" height="5"/><rect x="131.5" y="525.5" width="5" height="5"/><rect x="131.5" y="541.5" width="5" height="5"/><rect x="131.5" y="317.5" width="5" height="5"/><rect x="131.5" y="333.5" width="5" height="5"/><rect x="131.5" y="573.5" width="5" height="5"/><rect x="131.5" y="589.5" width="5" height="5"/><rect x="147.5" y="365.5" width="5" height="5"/><rect x="147.5" y="381.5" width="5" height="5"/><rect x="147.5" y="397.5" width="5" height="5"/><rect x="147.5" y="413.5" width="5" height="5"/><rect x="147.5" y="429.5" width="5" height="5"/><rect x="147.5" y="477.5" width="5" height="5"/><rect x="147.5" y="493.5" width="5" height="5"/><rect x="147.5" y="509.5" width="5" height="5"/><rect x="147.5" y="525.5" width="5" height="5"/><rect x="147.5" y="541.5" width="5" height="5"/><rect x="163.5" y="365.5" width="5" height="5"/><rect x="163.5" y="381.5" width="5" height="5"/><rect x="163.5" y="397.5" width="5" height="5"/><rect x="163.5" y="413.5" width="5" height="5"/><rect x="163.5" y="429.5" width="5" height="5"/><rect x="163.5" y="477.5" width="5" height="5"/><rect x="163.5" y="493.5" width="5" height="5"/><rect x="163.5" y="509.5" width="5" height="5"/><rect x="163.5" y="525.5" width="5" height="5"/><rect x="163.5" y="541.5" width="5" height="5"/><rect x="163.5" y="317.5" width="5" height="5"/><rect x="163.5" y="333.5" width="5" height="5"/><rect x="163.5" y="573.5" width="5" height="5"/><rect x="163.5" y="589.5" width="5" height="5"/><rect x="179.5" y="365.5" width="5" height="5"/><rect x="179.5" y="381.5" width="5" height="5"/><rect x="179.5" y="397.5" width="5" height="5"/><rect x="179.5" y="413.5" width="5" height="5"/><rect x="179.5" y="429.5" width="5" height="5"/><rect x="179.5" y="477.5" width="5" height="5"/><rect x="179.5" y="493.5" width="5" height="5"/><rect x="179.5" y="509.5" width="5" height="5"/><rect x="179.5" y="525.5" width="5" height="5"/><rect x="179.5" y="541.5" width="5" height="5"/><rect x="179.5" y="317.5" width="5" height="5"/><rect x="179.5" y="333.5" width="5" height="5"/><rect x="179.5" y="573.5" width="5" height="5"/><rect x="179.5" y="589.5" width="5" height="5"/><rect x="195.5" y="365.5" width="5" height="5"/><rect x="195.5" y="381.5" width="5" height="5"/><rect x="195.5" y="397.5" width="5" height="5"/><rect x="195.5" y="413.5" width="5" height="5"/><rect x="195.5" y="429.5" width="5" height="5"/><rect x="195.5" y="477.5" width="5" height="5"/><rect x="195.5" y="493.5" width="5" height="5"/><rect x="195.5" y="509.5" width="5" height="5"/><rect x="195.5" y="525.5" width="5" height="5"/><rect x="195.5" y="541.5" width="5" height="5"/><rect x="195.5" y="317.5" width="5" height="5"/><rect x="195.5" y="333.5" width="5" height="5"/><rect x="195.5" y="573.5" width="5" height="5"/><rect x="195.5" y="589.5" width="5" height="5"/><rect x="211.5" y="365.5" width="5" height="5"/><rect x="211.5" y="381.5" width="5" height="5"/><rect x="211.5" y="397.5" width="5" height="5"/><rect x="211.5" y="413.5" width="5" height="5"/><rect x="211.5" y="429.5" width="5" height="5"/><rect x="211.5" y="477.5" width="5" height="5"/><rect x="211.5" y="493.5" width="5" height="5"/><rect x="211.5" y="509.5" width="5" height="5"/><rect x="211.5" y="525.5" width="5" height="5"/><rect x="211.5" y="541.5" width="5" height="5"/><rect x="211.5" y="317.5" width="5" height="5"/><rect x="211.5" y="333.5" width="5" height="5"/><rect x="211.5" y="573.5" width="5" height="5"/><rect x="211.5" y="589.5" width="5" height="5"/><rect x="227.5" y="365.5" width="5" height="5"/><rect x="227.5" y="381.5" width="5" height="5"/><rect x="227.5" y="397.5" width="5" height="5"/><rect x="227.5" y="413.5" width="5" height="5"/><rect x="227.5" y="429.5" width="5" height="5"/><rect x="227.5" y="477.5" width="5" height="5"/><rect x="227.5" y="493.5" width="5" height="5"/><rect x="227.5" y="509.5" width="5" height="5"/><rect x="227.5" y="525.5" width="5" height="5"/><rect x="227.5" y="541.5" width="5" height="5"/><rect x="227.5" y="317.5" width="5" height="5"/><rect x="227.5" y="333.5" width="5" height="5"/><rect x="227.5" y="573.5" width="5" height="5"/><rect x="227.5" y="589.5" width="5" height="5"/><rect x="243.5" y="365.5" width="5" height="5"/><rect x="243.5" y="381.5" width="5" height="5"/><rect x="243.5" y="397.5" width="5" height="5"/><rect x="243.5" y="413.5" width="5" height="5"/><rect x="243.5" y="429.5" width="5" height="5"/><rect x="243.5" y="477.5" width="5" height="5"/><rect x="243.5" y="493.5" width="5" height="5"/><rect x="243.5" y="509.5" width="5" height="5"/><rect x="243.5" y="525.5" width="5" height="5"/><rect x="243.5" y="541.5" width="5" height="5"/><rect x="259.5" y="365.5" width="5" height="5"/><rect x="259.5" y="381.5" width="5" height="5"/><rect x="259.5" y="397.5" width="5" height="5"/><rect x="259.5" y="413.5" width="5" height="5"/><rect x="259.5" y="429.5" width="5" height="5"/><rect x="259.5" y="477.5" width="5" height="5"/><rect x="259.5" y="493.5" width="5" height="5"/><rect x="259.5" y="509.5" width="5" height="5"/><rect x="259.5" y="525.5" width="5" height="5"/><rect x="259.5" y="541.5" width="5" height="5"/><rect x="259.5" y="317.5" width="5" height="5"/><rect x="259.5" y="333.5" width="5" height="5"/><rect x="259.5" y="573.5" width="5" height="5"/><rect x="259.5" y="589.5" width="5" height="5"/><rect x="275.5" y="365.5" width="5" height="5"/><rect x="275.5" y="381.5" width="5" height="5"/><rect x="275.5" y="397.5" width="5" height="5"/><rect x="275.5" y="413.5" width="5" height="5"/><rect x="275.5" y="429.5" width="5" height="5"/><rect x="275.5" y="477.5" width="5" height="5"/><rect x="275.5" y="493.5" width="5" height="5"/><rect x="275.5" y="509.5" width="5" height="5"/><rect x="275.5" y="525.5" width="5" height="5"/><rect x="275.5" y="541.5" width="5" height="5"/><rect x="275.5" y="317.5" width="5" height="5"/><rect x="275.5" y="333.5" width="5" height="5"/><rect x="275.5" y="573.5" width="5" height="5"/><rect x="275.5" y="589.5" width="5" height="5"/><rect x="291.5" y="365.5" width="5" height="5"/><rect x="291.5" y="381.5" width="5" height="5"/><rect x="291.5" y="397.5" width="5" height="5"/><rect x="291.5" y="413.5" width="5" height="5"/><rect x="291.5" y="429.5" width="5" height="5"/><rect x="291.5" y="477.5" width="5" height="5"/><rect x="291.5" y="493.5" width="5" height="5"/><rect x="291.5" y="509.5" width="5" height="5"/><rect x="291.5" y="525.5" width="5" height="5"/><rect x="291.5" y="541.5" width="5" height="5"/><rect x="291.5" y="317.5" width="5" height="5"/><rect x="291.5" y="333.5" width="5" height="5"/><rect x="291.5" y="573.5" width="5" height="5"/><rect x="291.5" y="589.5" width="5" height="5"/><rect x="307.5" y="365.5" width="5" height="5"/><rect x="307.5" y="381.5" width="5" height="5"/><rect x="307.5" y="397.5" width="5" height="5"/><rect x="307.5" y="413.5" width="5" height="5"/><rect x="307.5" y="429.5" width="5" height="5"/><rect x="307.5" y="477.5" width="5" height="5"/><rect x="307.5" y="493.5" width="5" height="5"/><rect x="307.5" y="509.5" width="5" height="5"/><rect x="307.5" y="525.5" width="5" height="5"/><rect x="307.5" y="541.5" width="5" height="5"/><rect x="307.5" y="317.5" width="5" height="5"/><rect x="307.5" y="333.5" width="5" height="5"/><rect x="307.5" y="573.5" width="5" height="5"/><rect x="307.5" y="589.5" width="5" height="5"/><rect x="323.5" y="365.5" width="5" height="5"/><rect x="323.5" y="381.5" width="5" height="5"/><rect x="323.5" y="397.5" width="5" height="5"/><rect x="323.5" y="413.5" width="5" height="5"/><rect x="323.5" y="429.5" width="5" height="5"/><rect x="323.5" y="477.5" width="5" height="5"/><rect x="323.5" y="493.5" width="5" height="5"/><rect x="323.5" y="509.5" width="5" height="5"/><rect x="323.5" y="525.5" width="5" height="5"/><rect x="323.5" y="541.5" width="5" height="5"/><rect x="323.5" y="317.5" width="5" height="5"/><rect x="323.5" y="333.5" width="5" height="5"/><rect x="323.5" y="573.5" width="5" height="5"/><rect x="323.5" y="589.5" width="5" height="5"/><rect x="339.5" y="365.5" width="5" height="5"/><rect x="339.5" y="381.5" width="5" height="5"/><rect x="339.5" y="397.5" width="5" height="5"/><rect x="339.5" y="413.5" width="5" height="5"/><rect x="339.5" y="429.5" width="5" height="5"/><rect x="339.5" y="477.5" width="5" height="5"/><rect x="339.5" y="493.5" width="5" height="5"/><rect x="339.5" y="509.5" width="5" height="5"/><rect x="339.5" y="525.5" width="5" height="5"/><rect x="339.5" y="541.5" width="5" height="5"/><rect x="355.5" y="365.5" width="5" height="5"/><rect x="355.5" y="381.5" width="5" height="5"/><rect x="355.5" y="397.5" width="5" height="5"/><rect x="355.5" y="413.5" width="5" height="5"/><rect x="355.5" y="429.5" width="5" height="5"/><rect x="355.5" y="477.5" width="5" height="5"/><rect x="355.5" y="493.5" width="5" height="5"/><rect x="355.5" y="509.5" width="5" height="5"/><rect x="355.5" y="525.5" width="5" height="5"/><rect x="355.5" y="541.5" width="5" height="5"/><rect x="355.5" y="317.5" width="5" height="5"/><rect x="355.5" y="333.5" width="5" height="5"/><rect x="355.5" y="573.5" width="5" height="5"/><rect x="355.5" y="589.5" width="5" height="5"/><rect x="371.5" y="365.5" width="5" height="5"/><rect x="371.5" y="381.5" width="5" height="5"/><rect x="371.5" y="397.5" width="5" height="5"/><rect x="371.5" y="413.5" width="5" height="5"/><rect x="371.5" y="429.5" width="5" height="5"/><rect x="371.5" y="477.5" width="5" height="5"/><rect x="371.5" y="493.5" width="5" height="5"/><rect x="371.5" y="509.5" width="5" height="5"/><rect x="371.5" y="525.5" width="5" height="5"/><rect x="371.5" y="541.5" width="5" height="5"/><rect x="371.5" y="317.5" width="5" height="5"/><rect x="371.5" y="333.5" width="5" height="5"/><rect x="371.5" y="573.5" width="5" height="5"/><rect x="371.5" y="589.5" width="5" height="5"/><rect x="387.5" y="365.5" width="5" height="5"/><rect x="387.5" y="381.5" width="5" height="5"/><rect x="387.5" y="397.5" width="5" height="5"/><rect x="387.5" y="413.5" width="5" height="5"/><rect x="387.5" y="429.5" width="5" height="5"/><rect x="387.5" y="477.5" width="5" height="5"/><rect x="387.5" y="493.5" width="5" height="5"/><rect x="387.5" y="509.5" width="5" height="5"/><rect x="387.5" y="525.5" width="5" height="5"/><rect x="387.5" y="541.5" width="5" height="5"/><rect x="387.5" y="317.5" width="5" height="5"/><rect x="387.5" y="333.5" width="5" height="5"/><rect x="387.5" y="573.5" width="5" height="5"/><rect x="387.5" y="589.5" width="5" height="5"/><rect x="403.5" y="365.5" width="5" height="5"/><rect x="403.5" y="381.5" width="5" height="5"/><rect x="403.5" y="397.5" width="5" height="5"/><rect x="403.5" y="413.5" width="5" height="5"/><rect x="403.5" y="429.5" width="5" height="5"/><rect x="403.5" y="477.5" width="5" height="5"/><rect x="403.5" y="493.5" width="5" height="5"/><rect x="403.5" y="509.5" width="5" height="5"/><rect x="403.5" y="525.5" width="5" height="5"/><rect x="403.5" y="541.5" width="5" height="5"/><rect x="403.5" y="317.5" width="5" height="5"/><rect x="403.5" y="333.5" width="5" height="5"/><rect x="403.5" y="573.5" width="5" height="5"/><rect x="403.5" y="589.5" width="5" height="5"/><rect x="419.5" y="365.5" width="5" height="5"/><rect x="419.5" y="381.5" width="5" height="5"/><rect x="419.5" y="397.5" width="5" height="5"/><rect x="419.5" y="413.5" width="5" height="5"/><rect x="419.5" y="429.5" width="5" height="5"/><rect x="419.5" y="477.5" width="5" height="5"/><rect x="419.5" y="493.5" width="5" height="5"/><rect x="419.5" y="509.5" width="5" height="5"/><rect x="419.5" y="525.5" width="5" height="5"/><rect x="419.5" y="541.5" width="5" height="5"/><rect x="419.5" y="317.5" width="5" height="5"/><rect x="419.5" y="333.5" width="5" height="5"/><rect x="419.5" y="573.5" width="5" height="5"/><rect x="419.5" y="589.5" width="5" height="5"/><rect x="435.5" y="365.5" width="5" height="5"/><rect x="435.5" y="381.5" width="5" height="5"/><rect x="435.5" y="397.5" width="5" height="5"/><rect x="435.5" y="413.5" width="5" height="5"/><rect x="435.5" y="429.5" width="5" height="5"/><rect x="435.5" y="477.5" width="5" height="5"/><rect x="435.5" y="493.5" width="5" height="5"/><rect x="435.5" y="509.5" width="5" height="5"/><rect x="435.5" y="525.5" width="5" height="5"/><rect x="435.5" y="541.5" width="5" height="5"/><rect x="451.5" y="365.5" width="5" height="5"/><rect x="451.5" y="381.5" width="5" height="5"/><rect x="451.5" y="397.5" width="5" height="5"/><rect x="451.5" y="413.5" width="5" height="5"/><rect x="451.5" y="429.5" width="5" height="5"/><rect x="451.5" y="477.5" width="5" height="5"/><rect x="451.5" y="493.5" width="5" height="5"/><rect x="451.5" y="509.5" width="5" height="5"/><rect x="451.5" y="525.5" width="5" height="5"/><rect x="451.5" y="541.5" width="5" height="5"/><rect x="451.5" y="317.5" width="5" height="5"/><rect x="451.5" y="333.5" width="5" height="5"/><rect x="451.5" y="573.5" width="5" height="5"/><rect x="451.5" y="589.5" width="5" height="5"/><rect x="467.5" y="365.5" width="5" height="5"/><rect x="467.5" y="381.5" width="5" height="5"/><rect x="467.5" y="397.5" width="5" height="5"/><rect x="467.5" y="413.5" width="5" height="5"/><rect x="467.5" y="429.5" width="5" height="5"/><rect x="467.5" y="477.5" width="5" height="5"/><rect x="467.5" y="493.5" width="5" height="5"/><rect x="467.5" y="509.5" width="5" height="5"/><rect x="467.5" y="525.5" width="5" height="5"/><rect x="467.5" y="541.5" width="5" height="5"/><rect x="467.5" y="317.5" width="5" height="5"/><rect x="467.5" y="333.5" width="5" height="5"/><rect x="467.5" y="573.5" width="5" height="5"/><rect x="467.5" y="589.5" width="5" height="5"/><rect x="483.5" y="365.5" width="5" height="5"/><rect x="483.5" y="381.5" width="5" height="5"/><rect x="483.5" y="397.5" width="5" height="5"/><rect x="483.5" y="413.5" width="5" height="5"/><rect x="483.5" y="429.5" width="5" height="5"/><rect x="483.5" y="477.5" width="5" height="5"/><rect x="483.5" y="493.5" width="5" height="5"/><rect x="483.5" y="509.5" width="5" height="5"/><rect x="483.5" y="525.5" width="5" height="5"/><rect x="483.5" y="541.5" width="5" height="5"/><rect x="483.5" y="317.5" width="5" height="5"/><rect x="483.5" y="333.5" width="5" height="5"/><rect x="483.5" y="573.5" width="5" height="5"/><rect x="483.5" y="589.5" width="5" height="5"/><rect x="499.5" y="365.5" width="5" height="5"/><rect x="499.5" y="381.5" width="5" height="5"/><rect x="499.5" y="397.5" width="5" height="5"/><rect x="499.5" y="413.5" width="5" height="5"/><rect x="499.5" y="429.5" width="5" height="5"/><rect x="499.5" y="477.5" width="5" height="5"/><rect x="499.5" y="493.5" width="5" height="5"/><rect x="499.5" y="509.5" width="5" height="5"/><rect x="499.5" y="525.5" width="5" height="5"/><rect x="499.5" y="541.5" width="5" height="5"/><rect x="499.5" y="317.5" width="5" height="5"/><rect x="499.5" y="333.5" width="5" height="5"/><rect x="499.5" y="573.5" width="5" height="5"/><rect x="499.5" y="589.5" width="5" height="5"/><rect x="515.5" y="365.5" width="5" height="5"/><rect x="515.5" y="381.5" width="5" height="5"/><rect x="515.5" y="397.5" width="5" height="5"/><rect x="515.5" y="413.5" width="5" height="5"/><rect x="515.5" y="429.5" width="5" height="5"/><rect x="515.5" y="477.5" width="5" height="5"/><rect x="515.5" y="493.5" width="5" height="5"/><rect x="515.5" y="509.5" width="5" height="5"/><rect x="515.5" y="525.5" width="5" height="5"/><rect x="515.5" y="541.5" width="5" height="5"/><rect x="515.5" y="317.5" width="5" height="5"/><rect x="515.5" y="333.5" width="5" height="5"/><rect x="515.5" y="573.5" width="5" height="5"/><rect x="515.5" y="589.5" width="5" height="5"/><rect x="531.5" y="365.5" width="5" height="5"/><rect x="531.5" y="381.5" width="5" height="5"/><rect x="531.5" y="397.5" width="5" height="5"/><rect x="531.5" y="413.5" width="5" height="5"/><rect x="531.5" y="429.5" width="5" height="5"/><rect x="531.5" y="477.5" width="5" height="5"/><rect x="531.5" y="493.5" width="5" height="5"/><rect x="531.5" y="509.5" width="5" height="5"/><rect x="531.5" y="525.5" width="5" height="5"/><rect x="531.5" y="541.5" width="5" height="5"/><rect x="547.5" y="365.5" width="5" height="5"/><rect x="547.5" y="381.5" width="5" height="5"/><rect x="547.5" y="397.5" width="5" height="5"/><rect x="547.5" y="413.5" width="5" height="5"/><rect x="547.5" y="429.5" width="5" height="5"/><rect x="547.5" y="477.5" width="5" height="5"/><rect x="547.5" y="493.5" width="5" height="5"/><rect x="547.5" y="509.5" width="5" height="5"/><rect x="547.5" y="525.5" width="5" height="5"/><rect x="547.5" y="541.5" width="5" height="5"/><rect x="547.5" y="317.5" width="5" height="5"/><rect x="547.5" y="333.5" width="5" height="5"/><rect x="547.5" y="573.5" width="5" height="5"/><rect x="547.5" y="589.5" width="5" height="5"/><rect x="563.5" y="365.5" width="5" height="5"/><rect x="563.5" y="381.5" width="5" height="5"/><rect x="563.5" y="397.5" width="5" height="5"/><rect x="563.5" y="413.5" width="5" height="5"/><rect x="563.5" y="429.5" width="5" height="5"/><rect x="563.5" y="477.5" width="5" height="5"/><rect x="563.5" y="493.5" width="5" height="5"/><rect x="563.5" y="509.5" width="5" height="5"/><rect x="563.5" y="525.5" width="5" height="5"/><rect x="563.5" y="541.5" width="5" height="5"/><rect x="563.5" y="317.5" width="5" height="5"/><rect x="563.5" y="333.5" width="5" height="5"/><rect x="563.5" y="573.5" width="5" height="5"/><rect x="563.5" y="589.5" width="5" height="5"/><rect x="579.5" y="365.5" width="5" height="5"/><rect x="579.5" y="381.5" width="5" height="5"/><rect x="579.5" y="397.5" width="5" height="5"/><rect x="579.5" y="413.5" width="5" height="5"/><rect x="579.5" y="429.5" width="5" height="5"/><rect x="579.5" y="477.5" width="5" height="5"/><rect x="579.5" y="493.5" width="5" height="5"/><rect x="579.5" y="509.5" width="5" height="5"/><rect x="579.5" y="525.5" width="5" height="5"/><rect x="579.5" y="541.5" width="5" height="5"/><rect x="579.5" y="317.5" width="5" height="5"/><rect x="579.5" y="333.5" width="5" height="5"/><rect x="579.5" y="573.5" width="5" height="5"/><rect x="579.5" y="589.5" width="5" height="5"/><rect x="595.5" y="365.5" width="5" height="5"/><rect x="595.5" y="381.5" width="5" height="5"/><rect x="595.5" y="397.5" width="5" height="5"/><rect x="595.5" y="413.5" width="5" height="5"/><rect x="595.5" y="429.5" width="5" height="5"/><rect x="595.5" y="477.5" width="5" height="5"/><rect x="595.5" y="493.5" width="5" height="5"/><rect x="595.5" y="509.5" width="5" height="5"/><rect x="595.5" y="525.5" width="5" height="5"/><rect x="595.5" y="541.5" width="5" height="5"/><rect x="595.5" y="317.5" width="5" height="5"/><rect x="595.5" y="333.5" width="5" height="5"/><rect x="595.5" y="573.5" width="5" height="5"/><rect x="595.5" y="589.5" width="5" height="5"/><rect x="611.5" y="365.5" width="5" height="5"/><rect x="611.5" y="381.5" width="5" height="5"/><rect x="611.5" y="397.5" width="5" height="5"/><rect x="611.5" y="413.5" width="5" height="5"/><rect x="611.5" y="429.5" width="5" height="5"/><rect x="611.5" y="477.5" width="5" height="5"/><rect x="611.5" y="493.5" width="5" height="5"/><rect x="611.5" y="509.5" width="5" height="5"/><rect x="611.5" y="525.5" width="5" height="5"/><rect x="611.5" y="541.5" width="5" height="5"/><rect x="611.5" y="317.5" width="5" height="5"/><rect x="611.5" y="333.5" width="5" height="5"/><rect x="611.5" y="573.5" width="5" height="5"/><rect x="611.5" y="589.5" width="5" height="5"/><rect x="627.5" y="365.5" width="5" height="5"/><rect x="627.5" y="381.5" width="5" height="5"/><rect x="627.5" y="397.5" width="5" height="5"/><rect x="627.5" y="413.5" width="5" height="5"/><rect x="627.5" y="429.5" width="5" height="5"/><rect x="627.5" y="477.5" width="5" height="5"/><rect x="627.5" y="493.5" width="5" height="5"/><rect x="627.5" y="509.5" width="5" height="5"/><rect x="627.5" y="525.5" width="5" height="5"/><rect x="627.5" y="541.5" width="5" height="5"/><rect x="643.5" y="365.5" width="5" height="5"/><rect x="643.5" y="381.5" width="5" height="5"/><rect x="643.5" y="397.5" width="5" height="5"/><rect x="643.5" y="413.5" width="5" height="5"/><rect x="643.5" y="429.5" width="5" height="5"/><rect x="643.5" y="477.5" width="5" height="5"/><rect x="643.5" y="493.5" width="5" height="5"/><rect x="643.5" y="509.5" width="5" height="5"/><rect x="643.5" y="525.5" width="5" height="5"/><rect x="643.5" y="541.5" width="5" height="5"/><rect x="643.5" y="317.5" width="5" height="5"/><rect x="643.5" y="333.5" width="5" height="5"/><rect x="643.5" y="573.5" width="5" height="5"/><rect x="643.5" y="589.5" width="5" height="5"/><rect x="659.5" y="365.5" width="5" height="5"/><rect x="659.5" y="381.5" width="5" height="5"/><rect x="659.5" y="397.5" width="5" height="5"/><rect x="659.5" y="413.5" width="5" height="5"/><rect x="659.5" y="429.5" width="5" height="5"/><rect x="659.5" y="477.5" width="5" height="5"/><rect x="659.5" y="493.5" width="5" height="5"/><rect x="659.5" y="509.5" width="5" height="5"/><rect x="659.5" y="525.5" width="5" height="5"/><rect x="659.5" y="541.5" width="5" height="5"/><rect x="659.5" y="317.5" width="5" height="5"/><rect x="659.5" y="333.5" width="5" height="5"/><rect x="659.5" y="573.5" width="5" height="5"/><rect x="659.5" y="589.5" width="5" height="5"/><rect x="675.5" y="365.5" width="5" height="5"/><rect x="675.5" y="381.5" width="5" height="5"/><rect x="675.5" y="397.5" width="5" height="5"/><rect x="675.5" y="413.5" width="5" height="5"/><rect x="675.5" y="429.5" width="5" height="5"/><rect x="675.5" y="477.5" width="5" height="5"/><rect x="675.5" y="493.5" width="5" height="5"/><rect x="675.5" y="509.5" width="5" height="5"/><rect x="675.5" y="525.5" width="5" height="5"/><rect x="675.5" y="541.5" width="5" height="5"/><rect x="675.5" y="317.5" width="5" height="5"/><rect x="675.5" y="333.5" width="5" height="5"/><rect x="675.5" y="573.5" width="5" height="5"/><rect x="675.5" y="589.5" width="5" height="5"/><rect x="691.5" y="365.5" width="5" height="5"/><rect x="691.5" y="381.5" width="5" height="5"/><rect x="691.5" y="397.5" width="5" height="5"/><rect x="691.5" y="413.5" width="5" height="5"/><rect x="691.5" y="429.5" width="5" height="5"/><rect x="691.5" y="477.5" width="5" height="5"/><rect x="691.5" y="493.5" width="5" height="5"/><rect x="691.5" y="509.5" width="5" height="5"/><rect x="691.5" y="525.5" width="5" height="5"/><rect x="691.5" y="541.5" width="5" height="5"/><rect x="691.5" y="317.5" width="5" height="5"/><rect x="691.5" y="333.5" width="5" height="5"/><rect x="691.5" y="573.5" width="5" height="5"/><rect x="691.5" y="589.5" width="5" height="5"/><rect x="707.5" y="365.5" width="5" height="5"/><rect x="707.5" y="381.5" width="5" height="5"/><rect x="707.5" y="397.5" width="5" height="5"/><rect x="707.5" y="413.5" width="5" height="5"/><rect x="707.5" y="429.5" width="5" height="5"/><rect x="707.5" y="477.5" width="5" height="5"/><rect x="707.5" y="493.5" width="5" height="5"/><rect x="707.5" y="509.5" width="5" height="5"/><rect x="707.5" y="525.5" width="5" height="5"/><rect x="707.5" y="541.5" width="5" height="5"/><rect x="707.5" y="317.5" width="5" height="5"/><rect x="707.5" y="333.5" width="5" height="5"/><rect x="707.5" y="573.5" width="5" height="5"/><rect x="707.5" y="589.5" width="5" height="5"/><rect x="723.5" y="365.5" width="5" height="5"/><rect x="723.5" y="381.5" width="5" height="5"/><rect x="723.5" y="397.5" width="5" height="5"/><rect x="723.5" y="413.5" width="5" height="5"/><rect x="723.5" y="429.5" width="5" height="5"/><rect x="723.5" y="477.5" width="5" height="5"/><rect x="723.5" y="493.5" width="5" height="5"/><rect x="723.5" y="509.5" width="5" height="5"/><rect x="723.5" y="525.5" width="5" height="5"/><rect x="723.5" y="541.5" width="5" height="5"/><rect x="739.5" y="365.5" width="5" height="5"/><rect x="739.5" y="381.5" width="5" height="5"/><rect x="739.5" y="397.5" width="5" height="5"/><rect x="739.5" y="413.5" width="5" height="5"/><rect x="739.5" y="429.5" width="5" height="5"/><rect x="739.5" y="477.5" width="5" height="5"/><rect x="739.5" y="493.5" width="5" height="5"/><rect x="739.5" y="509.5" width="5" height="5"/><rect x="739.5" y="525.5" width="5" height="5"/><rect x="739.5" y="541.5" width="5" height="5"/><rect x="739.5" y="317.5" width="5" height="5"/><rect x="739.5" y="333.5" width="5" height="5"/><rect x="739.5" y="573.5" width="5" height="5"/><rect x="739.5" y="589.5" width="5" height="5"/><rect x="755.5" y="365.5" width="5" height="5"/><rect x="755.5" y="381.5" width="5" height="5"/><rect x="755.5" y="397.5" width="5" height="5"/><rect x="755.5" y="413.5" width="5" height="5"/><rect x="755.5" y="429.5" width="5" height="5"/><rect x="755.5" y="477.5" width="5" height="5"/><rect x="755.5" y="493.5" width="5" height="5"/><rect x="755.5" y="509.5" width="5" height="5"/><rect x="755.5" y="525.5" width="5" height="5"/><rect x="755.5" y="541.5" width="5" height="5"/><rect x="755.5" y="317.5" width="5" height="5"/><rect x="755.5" y="333.5" width="5" height="5"/><rect x="755.5" y="573.5" width="5" height="5"/><rect x="755.5" y="589.5" width="5" height="5"/><rect x="771.5" y="365.5" width="5" height="5"/><rect x="771.5" y="381.5" width="5" height="5"/><rect x="771.5" y="397.5" width="5" height="5"/><rect x="771.5" y="413.5" width="5" height="5"/><rect x="771.5" y="429.5" width="5" height="5"/><rect x="771.5" y="477.5" width="5" height="5"/><rect x="771.5" y="493.5" width="5" height="5"/><rect x="771.5" y="509.5" width="5" height="5"/><rect x="771.5" y="525.5" width="5" height="5"/><rect x="771.5" y="541.5" width="5" height="5"/><rect x="771.5" y="317.5" width="5" height="5"/><rect x="771.5" y="333.5" width="5" height="5"/><rect x="771.5" y="573.5" width="5" height="5"/><rect x="771.5" y="589.5" width="5" height="5"/><rect x="787.5" y="365.5" width="5" height="5"/><rect x="787.5" y="381.5" width="5" height="5"/><rect x="787.5" y="397.5" width="5" height="5"/><rect x="787.5" y="413.5" width="5" height="5"/><rect x="787.5" y="429.5" width="5" height="5"/><rect x="787.5" y="477.5" width="5" height="5"/><rect x="787.5" y="493.5" width="5" height="5"/><rect x="787.5" y="509.5" width="5" height="5"/><rect x="787.5" y="525.5" width="5" height="5"/><rect x="787.5" y="541.5" width="5" height="5"/><rect x="787.5" y="317.5" width="5" height="5"/><rect x="787.5" y="333.5" width="5" height="5"/><rect x="787.5" y="573.5" width="5" height="5"/><rect x="787.5" y="589.5" width="5" height="5"/><rect x="803.5" y="365.5" width="5" height="5"/><rect x="803.5" y="381.5" width="5" height="5"/><rect x="803.5" y="397.5" width="5" height="5"/><rect x="803.5" y="413.5" width="5" height="5"/><rect x="803.5" y="429.5" width="5" height="5"/><rect x="803.5" y="477.5" width="5" height="5"/><rect x="803.5" y="493.5" width="5" height="5"/><rect x="803.5" y="509.5" width="5" height="5"/><rect x="803.5" y="525.5" width="5" height="5"/><rect x="803.5" y="541.5" width="5" height="5"/><rect x="803.5" y="317.5" width="5" height="5"/><rect x="803.5" y="333.5" width="5" height="5"/><rect x="803.5" y="573.5" width="5" height="5"/><rect x="803.5" y="589.5" width="5" height="5"/><rect x="819.5" y="365.5" width="5" height="5"/><rect x="819.5" y="381.5" width="5" height="5"/><rect x="819.5" y="397.5" width="5" height="5"/><rect x="819.5" y="413.5" width="5" height="5"/><rect x="819.5" y="429.5" width="5" height="5"/><rect x="819.5" y="477.5" width="5" height="5"/><rect x="819.5" y="493.5" width="5" height="5"/><rect x="819.5" y="509.5" width="5" height="5"/><rect x="819.5" y="525.5" width="5" height="5"/><rect x="819.5" y="541.5" width="5" height="5"/><rect x="835.5" y="365.5" width="5" height="5"/><rect x="835.5" y="381.5" width="5" height="5"/><rect x="835.5" y="397.5" width="5" height="5"/><rect x="835.5" y="413.5" width="5" height="5"/><rect x="835.5" y="429.5" width="5" height="5"/><rect x="835.5" y="477.5" width="5" height="5"/><rect x="835.5" y="493.5" width="5" height="5"/><rect x="835.5" y="509.5" width="5" height="5"/><rect x="835.5" y="525.5" width="5" height="5"/><rect x="835.5" y="541.5" width="5" height="5"/><rect x="835.5" y="317.5" width="5" height="5"/><rect x="835.5" y="333.5" width="5" height="5"/><rect x="835.5" y="573.5" width="5" height="5"/><rect x="835.5" y="589.5" width="5" height="5"/><rect x="851.5" y="365.5" width="5" height="5"/><rect x="851.5" y="381.5" width="5" height="5"/><rect x="851.5" y="397.5" width="5" height="5"/><rect x="851.5" y="413.5" width="5" height="5"/><rect x="851.5" y="429.5" width="5" height="5"/><rect x="851.5" y="477.5" width="5" height="5"/><rect x="851.5" y="493.5" width="5" height="5"/><rect x="851.5" y="509.5" width="5" height="5"/><rect x="851.5" y="525.5" width="5" height="5"/><rect x="851.5" y="541.5" width="5" height="5"/><rect x="851.5" y="317.5" width="5" height="5"/><rect x="851.5" y="333.5" width="5" height="5"/><rect x="851.5" y="573.5" width="5" height="5"/><rect x="851.5" y="589.5" width="5" height="5"/><rect x="867.5" y="365.5" width="5" height="5"/><rect x="867.5" y="381.5" width="5" height="5"/><rect x="867.5" y="397.5" width="5" height="5"/><rect x="867.5" y="413.5" width="5" height="5"/><rect x="867.5" y="429.5" width="5" height="5"/><rect x="867.5" y="477.5" width="5" height="5"/><rect x="867.5" y="493.5" width="5" height="5"/><rect x="867.5" y="509.5" width="5" height="5"/><rect x="867.5" y="525.5" width="5" height="5"/><rect x="867.5" y="541.5" width="5" height="5"/><rect x="867.5" y="317.5" width="5" height="5"/><rect x="867.5" y="333.5" width="5" height="5"/><rect x="867.5" y="573.5" width="5" height="5"/><rect x="867.5" y="589.5" width="5" height="5"/><rect x="883.5" y="365.5" width="5" height="5"/><rect x="883.5" y="381.5" width="5" height="5"/><rect x="883.5" y="397.5" width="5" height="5"/><rect x="883.5" y="413.5" width="5" height="5"/><rect x="883.5" y="429.5" width="5" height="5"/><rect x="883.5" y="477.5" width="5" height="5"/><rect x="883.5" y="493.5" width="5" height="5"/><rect x="883.5" y="509.5" width="5" height="5"/><rect x="883.5" y="525.5" width="5" height="5"/><rect x="883.5" y="541.5" width="5" height="5"/><rect x="883.5" y="317.5" width="5" height="5"/><rect x="883.5" y="333.5" width="5" height="5"/><rect x="883.5" y="573.5" width="5" height="5"/><rect x="883.5" y="589.5" width="5" height="5"/><rect x="899.5" y="365.5" width="5" height="5"/><rect x="899.5" y="381.5" width="5" height="5"/><rect x="899.5" y="397.5" width="5" height="5"/><rect x="899.5" y="413.5" width="5" height="5"/><rect x="899.5" y="429.5" width="5" height="5"/><rect x="899.5" y="477.5" width="5" height="5"/><rect x="899.5" y="493.5" width="5" height="5"/><rect x="899.5" y="509.5" width="5" height="5"/><rect x="899.5" y="525.5" width="5" height="5"/><rect x="899.5" y="541.5" width="5" height="5"/><rect x="899.5" y="317.5" width="5" height="5"/><rect x="899.5" y="333.5" width="5" height="5"/><rect x="899.5" y="573.5" width="5" height="5"/><rect x="899.5" y="589.5" width="5" height="5"/><rect x="915.5" y="365.5" width="5" height="5"/><rect x="915.5" y="381.5" width="5" height="5"/><rect x="915.5" y="397.5" width="5" height="5"/><rect x="915.5" y="413.5" width="5" height="5"/><rect x="915.5" y="429.5" width="5" height="5"/><rect x="915.5" y="477.5" width="5" height="5"/><rect x="915.5" y="493.5" width="5" height="5"/><rect x="915.5" y="509.5" width="5" height="5"/><rect x="915.5" y="525.5" width="5" height="5"/><rect x="915.5" y="541.5" width="5" height="5"/><rect x="931.5" y="365.5" width="5" height="5"/><rect x="931.5" y="381.5" width="5" height="5"/><rect x="931.5" y="397.5" width="5" height="5"/><rect x="931.5" y="413.5" width="5" height="5"/><rect x="931.5" y="429.5" width="5" height="5"/><rect x="931.5" y="477.5" width="5" height="5"/><rect x="931.5" y="493.5" width="5" height="5"/><rect x="931.5" y="509.5" width="5" height="5"/><rect x="931.5" y="525.5" width="5" height="5"/><rect x="931.5" y="541.5" width="5" height="5"/><rect x="931.5" y="317.5" width="5" height="5"/><rect x="931.5" y="333.5" width="5" height="5"/><rect x="931.5" y="573.5" width="5" height="5"/><rect x="931.5" y="589.5" width="5" height="5"/><rect x="947.5" y="365.5" width="5" height="5"/><rect x="947.5" y="381.5" width="5" height="5"/><rect x="947.5" y="397.5" width="5" height="5"/><rect x="947.5" y="413.5" width="5" height="5"/><rect x="947.5" y="429.5" width="5" height="5"/><rect x="947.5" y="477.5" width="5" height="5"/><rect x="947.5" y="493.5" width="5" height="5"/><rect x="947.5" y="509.5" width="5" height="5"/><rect x="947.5" y="525.5" width="5" height="5"/><rect x="947.5" y="541.5" width="5" height="5"/><rect x="947.5" y="317.5" width="5" height="5"/><rect x="947.5" y="333.5" width="5" height="5"/><rect x="947.5" y="573.5" width="5" height="5"/><rect x="947.5" y="589.5" width="5" height="5"/><rect x="963.5" y="365.5" width="5" height="5"/><rect x="963.5" y="381.5" width="5" height="5"/><rect x="963.5" y="397.5" width="5" height="5"/><rect x="963.5" y="413.5" width="5" height="5"/><rect x="963.5" y="429.5" width="5" height="5"/><rect x="963.5" y="477.5" width="5" height="5"/><rect x="963.5" y="493.5" width="5" height="5"/><rect x="963.5" y="509.5" width="5" height="5"/><rect x="963.5" y="525.5" width="5" height="5"/><rect x="963.5" y="541.5" width="5" height="5"/><rect x="963.5" y="317.5" width="5" height="5"/><rect x="963.5" y="333.5" width="5" height="5"/><rect x="963.5" y="573.5" width="5" height="5"/><rect x="963.5" y="589.5" width="5" height="5"/><rect x="979.5" y="365.5" width="5" height="5"/><rect x="979.5" y="381.5" width="5" height="5"/><rect x="979.5" y="397.5" width="5" height="5"/><rect x="979.5" y="413.5" width="5" height="5"/><rect x="979.5" y="429.5" width="5" height="5"/><rect x="979.5" y="477.5" width="5" height="5"/><rect x="979.5" y="493.5" width="5" height="5"/><rect x="979.5" y="509.5" width="5" height="5"/><rect x="979.5" y="525.5" width="5" height="5"/><rect x="979.5" y="541.5" width="5" height="5"/><rect x="979.5" y="317.5" width="5" height="5"/><rect x="979.5" y="333.5" width="5" height="5"/><rect x="979.5" y="573.5" width="5" height="5"/><rect x="979.5" y="589.5" width="5" height="5"/><rect x="995.5" y="365.5" width="5" height="5"/><rect x="995.5" y="381.5" width="5" height="5"/><rect x="995.5" y="397.5" width="5" height="5"/><rect x="995.5" y="413.5" width="5" height="5"/><rect x="995.5" y="429.5" width="5" height="5"/><rect x="995.5" y="477.5" width="5" height="5"/><rect x="995.5" y="493.5" width="5" height="5"/><rect x="995.5" y="509.5" width="5" height="5"/><rect x="995.5" y="525.5" width="5" height="5"/><rect x="995.5" y="541.5" width="5" height="5"/><rect x="995.5" y="317.5" width="5" height="5"/><rect x="995.5" y="333.5" width="5" height="5"/><rect x="995.5" y="573.5" width="5" height="5"/><rect x="995.5" y="589.5" width="5" height="5"/><rect x="1011.5" y="365.5" width="5" height="5"/><rect x="1011.5" y="381.5" width="5" height="5"/><rect x="1011.5" y="397.5" width="5" height="5"/><rect x="1011.5" y="413.5" width="5" height="5"/><rect x="1011.5" y="429.5" width="5" height="5"/><rect x="1011.5" y="477.5" width="5" height="5"/><rect x="1011.5" y="493.5" width="5" height="5"/><rect x="1011.5" y="509.5" width="5" height="5"/><rect x="1011.5" y="525.5" width="5" height="5"/><rect x="1011.5" y="541.5" width="5" height="5"/><rect x="1027.5" y="365.5" width="5" height="5"/><rect x="1027.5" y="381.5" width="5" height="5"/><rect x="1027.5" y="397.5" width="5" height="5"/><rect x="1027.5" y="413.5" width="5" height="5"/><rect x="1027.5" y="429.5" width="5" height="5"/><rect x="1027.5" y="477.5" width="5" height="5"/><rect x="1027.5" y="493.5" width="5" height="5"/><rect x="1027.5" y="509.5" width="5" height="5"/><rect x="1027.5" y="525.5" width="5" height="5"/><rect x="1027.5" y="541.5" width="5" height="5"/><rect x="1027.5" y="317.5" width="5" height="5"/><rect x="1027.5" y="333.5" width="5" height="5"/><rect x="1027.5" y="573.5" width="5" height="5"/><rect x="1027.5" y="589.5" width="5" height="5"/><rect x="1043.5" y="365.5" width="5" height="5"/><rect x="1043.5" y="381.5" width="5" height="5"/><rect x="1043.5" y="397.5" width="5" height="5"/><rect x="1043.5" y="413.5" width="5" height="5"/><rect x="1043.5" y="429.5" width="5" height="5"/><rect x="1043.5" y="477.5" width="5" height="5"/><rect x="1043.5" y="493.5" width="5" height="5"/><rect x="1043.5" y="509.5" width="5" height="5"/><rect x="1043.5" y="525.5" width="5" height="5"/><rect x="1043.5" y="541.5" width="5" height="5"/><rect x="1043.5" y="317.5" width="5" height="5"/><rect x="1043.5" y="333.5" width="5" height="5"/><rect x="1043.5" y="573.5" width="5" height="5"/><rect x="1043.5" y="589.5" width="5" height="5"/><rect x="1059.5" y="365.5" width="5" height="5"/><rect x="1059.5" y="381.5" width="5" height="5"/><rect x="1059.5" y="397.5" width="5" height="5"/><rect x="1059.5" y="413.5" width="5" height="5"/><rect x="1059.5" y="429.5" width="5" height="5"/><rect x="1059.5" y="477.5" width="5" height="5"/><rect x="1059.5" y="493.5" width="5" height="5"/><rect x="1059.5" y="509.5" width="5" height="5"/><rect x="1059.5" y="525.5" width="5" height="5"/><rect x="1059.5" y="541.5" width="5" height="5"/><rect x="1059.5" y="317.5" width="5" height="5"/><rect x="1059.5" y="333.5" width="5" height="5"/><rect x="1059.5" y="573.5" width="5" height="5"/><rect x="1059.5" y="589.5" width="5" height="5"/></g>
+    <text x="1072" y="371" class="bbl">a</text>
+    <text x="1072" y="387" class="bbl">b</text>
+    <text x="1072" y="403" class="bbl">c</text>
+    <text x="1072" y="419" class="bbl">d</text>
+    <text x="1072" y="435" class="bbl">e</text>
+    <text x="1072" y="483" class="bbl">f</text>
+    <text x="1072" y="499" class="bbl">g</text>
+    <text x="1072" y="515" class="bbl">h</text>
+    <text x="1072" y="531" class="bbl">i</text>
+    <text x="1072" y="547" class="bbl">j</text>
+    <text x="1071" y="324" class="bbl rl">−</text>
+    <text x="1071" y="340" class="bbl rl">+</text>
+    <text x="1071" y="580" class="bbl rl">−</text>
+    <text x="1071" y="596" class="bbl rl">+</text>
+    <text x="70" y="609" text-anchor="middle" class="bbl">1</text>
+    <text x="134" y="609" text-anchor="middle" class="bbl">5</text>
+    <text x="214" y="609" text-anchor="middle" class="bbl">10</text>
+    <text x="294" y="609" text-anchor="middle" class="bbl">15</text>
+    <text x="374" y="609" text-anchor="middle" class="bbl">20</text>
+    <text x="454" y="609" text-anchor="middle" class="bbl">25</text>
+    <text x="534" y="609" text-anchor="middle" class="bbl">30</text>
+    <text x="614" y="609" text-anchor="middle" class="bbl">35</text>
+    <text x="694" y="609" text-anchor="middle" class="bbl">40</text>
+    <text x="774" y="609" text-anchor="middle" class="bbl">45</text>
+    <text x="854" y="609" text-anchor="middle" class="bbl">50</text>
+    <text x="934" y="609" text-anchor="middle" class="bbl">55</text>
+    <text x="1014" y="609" text-anchor="middle" class="bbl">60</text>
+    <text x="830" y="300" class="zone">TOP RAILS: 5V-D / GND-D</text>
+    <text x="760" y="632" class="zone">BOTTOM RAILS: Pico 3V3 / GND</text>
+
+    <!-- Pico H, USB to the left, pins in rows c and h, cols 1-20 -->
+    <rect x="56" y="390" width="332" height="130" rx="6" class="pcb"/>
+    <rect x="34" y="440" width="28" height="32" rx="3" class="usb"/>
+    <rect x="200" y="430" width="52" height="52" rx="3" class="chip"/>
+    <text x="226" y="460" text-anchor="middle" class="silk" style="font-size:9px">RP2040</text>
+    <rect x="150" y="440" width="18" height="12" rx="2" class="btn"/>
+    <text x="159" y="436" text-anchor="middle" class="silk" style="font-size:7px">BOOTSEL</text>
+    <text x="300" y="452" text-anchor="middle" class="silk" style="font-size:11px">Raspberry Pi</text>
+    <text x="300" y="467" text-anchor="middle" class="silk" style="font-size:11px">Pico H</text>
+    <rect x="66" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="66" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="82" y="396" width="8" height="8" class="pad"/>
+    <rect x="82" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="98" y="396" width="8" height="8" class="pad"/>
+    <rect x="98" y="508" width="8" height="8" class="pad"/>
+    <rect x="114" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="114" y="508" width="8" height="8" class="pad"/>
+    <rect x="130" y="396" width="8" height="8" class="pad"/>
+    <rect x="130" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="146" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="146" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="162" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="162" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="178" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="178" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="194" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="194" y="508" width="8" height="8" class="pad"/>
+    <rect x="210" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="210" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="226" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="226" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="242" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="242" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="258" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="258" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="274" y="396" width="8" height="8" class="pad"/>
+    <rect x="274" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="290" y="396" width="8" height="8" class="pad"/>
+    <rect x="290" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="306" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="306" y="508" width="8" height="8" class="pad"/>
+    <rect x="322" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="322" y="508" width="8" height="8" class="pad"/>
+    <rect x="338" y="396" width="8" height="8" class="pad"/>
+    <rect x="338" y="508" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="354" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="354" y="508" width="8" height="8" class="pad"/>
+    <rect x="370" y="396" width="8" height="8" class="pad" opacity="0.3"/>
+    <rect x="370" y="508" width="8" height="8" class="pad"/>
+    <text transform="translate(105 503) rotate(-90)" class="silk pinl">GND·3</text>
+    <text transform="translate(121 503) rotate(-90)" class="silk pinl">GP2·4</text>
+    <text transform="translate(201 503) rotate(-90)" class="silk pinl">GP6</text>
+    <text transform="translate(313 503) rotate(-90)" class="silk pinl">GP12</text>
+    <text transform="translate(329 503) rotate(-90)" class="silk pinl">GP13</text>
+    <text transform="translate(361 503) rotate(-90)" class="silk pinl">GP14</text>
+    <text transform="translate(377 503) rotate(-90)" class="silk pinl">GP15</text>
+    <text transform="translate(89 409) rotate(-90)" text-anchor="end" class="silk pinl">VSYS</text>
+    <text transform="translate(105 409) rotate(-90)" text-anchor="end" class="silk pinl">GND</text>
+    <text transform="translate(137 409) rotate(-90)" text-anchor="end" class="silk pinl">3V3</text>
+    <text transform="translate(281 409) rotate(-90)" text-anchor="end" class="silk pinl">GP21</text>
+    <text transform="translate(297 409) rotate(-90)" text-anchor="end" class="silk pinl">GP20</text>
+            <text transform="translate(345 409) rotate(-90)" text-anchor="end" class="silk pinl">GND</text>
+        
+    <!-- Pico power and ground -->
+    <path class="wire w3v3" d="M134 384 V376 H30 V592 H70"/>
+    <circle cx="134" cy="384" r="3.6" class="end w3v3"/>
+    <circle cx="70" cy="592" r="3.6" class="end w3v3"/>
+    <path class="wire wpgnd" d="M102 544 V576"/>
+    <circle cx="102" cy="544" r="3.6" class="end wpgnd"/>
+    <circle cx="102" cy="576" r="3.6" class="end wpgnd"/>
+    <!-- Pico supply: 3 x 1.5 V holder, + to VSYS (a2), - to GND (a3) -->
+    <text x="151" y="150" text-anchor="middle" class="complbl" fill="var(--ink)">3 × 1.5 V holder · ≈ 4.5 V</text>
+    <rect x="66" y="160" width="170" height="56" rx="5" class="bat"/>
+    <rect x="74" y="170" width="46" height="36" rx="4" class="cell"/>
+    <rect x="128" y="170" width="46" height="36" rx="4" class="cell"/>
+    <rect x="182" y="170" width="46" height="36" rx="4" class="cell"/>
+    <text x="97" y="192" text-anchor="middle" class="celll">1.5 V</text>
+    <text x="151" y="192" text-anchor="middle" class="celll">1.5 V</text>
+    <text x="205" y="192" text-anchor="middle" class="celll">1.5 V</text>
+    <path class="wire wvsys" d="M86 216 V368"/>
+    <circle cx="86" cy="368" r="3.6" class="end wvsys"/>
+    <path class="wire wpgnd" d="M102 216 V368"/>
+    <circle cx="102" cy="368" r="3.6" class="end wpgnd"/>
+    <text x="80" y="258" text-anchor="end" class="netlbl" fill="var(--wvsys)">+ → a2 VSYS</text>
+    <text x="108" y="258" class="netlbl" fill="var(--ink)">− → a3 GND</text>
+    <!-- HC-SR04 at the front, Pico side: VCC -> VSYS, TRIG -> a14 (GP21), ECHO -> 1k -> a15 (GP20), GND -> a18 -->
+    <text x="246" y="136" class="complbl" fill="var(--ink)">HC-SR04 (faces forward)</text>
+    <rect x="246" y="150" width="112" height="55" rx="5" class="sonar"/>
+    <circle cx="275" cy="174" r="13" class="can"/><circle cx="329" cy="174" r="13" class="can"/>
+    <rect x="259" y="205" width="6" height="7" class="pad"/>
+    <text x="262" y="200" text-anchor="middle" class="silk" style="font-size:7px">VCC</text>
+    <rect x="275" y="205" width="6" height="7" class="pad"/>
+    <text x="278" y="200" text-anchor="middle" class="silk" style="font-size:7px">TRG</text>
+    <rect x="291" y="205" width="6" height="7" class="pad"/>
+    <text x="294" y="200" text-anchor="middle" class="silk" style="font-size:7px">ECH</text>
+    <rect x="339" y="205" width="6" height="7" class="pad"/>
+    <text x="342" y="200" text-anchor="middle" class="silk" style="font-size:7px">GND</text>
+    <path class="wire wvsys" d="M262 212 V230 H112 A10 10 0 0 0 92 230 H86"/>
+    <circle cx="86" cy="230" r="4.5" class="dot"/>
+    <path class="wire wtrg" d="M278 212 V368"/>
+    <circle cx="278" cy="368" r="3.6" class="end wtrg"/>
+    <path class="wire wech" d="M294 212 V368"/>
+    <rect x="289" y="252" width="10" height="24" rx="3" class="res"/>
+    <text x="300" y="268" class="complbl">1k</text>
+    <circle cx="294" cy="368" r="3.6" class="end wech"/>
+    <path class="wire wpgnd" d="M342 212 V368"/>
+    <circle cx="342" cy="368" r="3.6" class="end wpgnd"/>
+    <line x1="294" y1="384" x2="342" y2="384" class="rleg"/>
+    <rect x="304" y="378" width="28" height="12" rx="4" class="res"/>
+    <text x="318" y="387" text-anchor="middle" class="rval">2k</text>
+    <circle cx="294" cy="384" r="2.6" class="rend"/><circle cx="342" cy="384" r="2.6" class="rend"/>
+
+    <!-- four 4N25s across the trench: pins 1-2-3 in row f (Pico side), pins 6-5-4 in row e (driver side) -->
+    <rect x="428" y="438" width="52" height="36" rx="3" class="ic"/>
+    <circle cx="438" cy="466" r="2.5" class="icdot"/>
+    <text x="458" y="453" text-anchor="middle" class="silk" style="font-size:8px">4N25</text>
+    <text x="458" y="466" text-anchor="middle" class="silk" style="font-size:8px">#1</text>
+    <rect x="436" y="429" width="4" height="8" class="leg"/>
+    <rect x="436" y="475" width="4" height="8" class="leg"/>
+    <rect x="452" y="429" width="4" height="8" class="leg"/>
+    <rect x="452" y="475" width="4" height="8" class="leg"/>
+    <rect x="468" y="429" width="4" height="8" class="leg"/>
+    <rect x="468" y="475" width="4" height="8" class="leg"/>
+    <rect x="524" y="438" width="52" height="36" rx="3" class="ic"/>
+    <circle cx="534" cy="466" r="2.5" class="icdot"/>
+    <text x="554" y="453" text-anchor="middle" class="silk" style="font-size:8px">4N25</text>
+    <text x="554" y="466" text-anchor="middle" class="silk" style="font-size:8px">#2</text>
+    <rect x="532" y="429" width="4" height="8" class="leg"/>
+    <rect x="532" y="475" width="4" height="8" class="leg"/>
+    <rect x="548" y="429" width="4" height="8" class="leg"/>
+    <rect x="548" y="475" width="4" height="8" class="leg"/>
+    <rect x="564" y="429" width="4" height="8" class="leg"/>
+    <rect x="564" y="475" width="4" height="8" class="leg"/>
+    <rect x="620" y="438" width="52" height="36" rx="3" class="ic"/>
+    <circle cx="630" cy="466" r="2.5" class="icdot"/>
+    <text x="650" y="453" text-anchor="middle" class="silk" style="font-size:8px">4N25</text>
+    <text x="650" y="466" text-anchor="middle" class="silk" style="font-size:8px">#3</text>
+    <rect x="628" y="429" width="4" height="8" class="leg"/>
+    <rect x="628" y="475" width="4" height="8" class="leg"/>
+    <rect x="644" y="429" width="4" height="8" class="leg"/>
+    <rect x="644" y="475" width="4" height="8" class="leg"/>
+    <rect x="660" y="429" width="4" height="8" class="leg"/>
+    <rect x="660" y="475" width="4" height="8" class="leg"/>
+    <rect x="716" y="438" width="52" height="36" rx="3" class="ic"/>
+    <circle cx="726" cy="466" r="2.5" class="icdot"/>
+    <text x="746" y="453" text-anchor="middle" class="silk" style="font-size:8px">4N25</text>
+    <text x="746" y="466" text-anchor="middle" class="silk" style="font-size:8px">#4</text>
+    <rect x="724" y="429" width="4" height="8" class="leg"/>
+    <rect x="724" y="475" width="4" height="8" class="leg"/>
+    <rect x="740" y="429" width="4" height="8" class="leg"/>
+    <rect x="740" y="475" width="4" height="8" class="leg"/>
+    <rect x="756" y="429" width="4" height="8" class="leg"/>
+    <rect x="756" y="475" width="4" height="8" class="leg"/>
+    <text x="796" y="459" class="trenchl">← optos straddle the trench</text>
+
+    <!-- LED side (bottom half): GP15/14/13/12 -> 220R -> anode; cathode -> bottom - rail (Pico GND) -->
+    <line x1="374" y1="544" x2="438" y2="544" class="rleg"/>
+    <rect x="388.0" y="538" width="36" height="12" rx="4" class="res"/>
+    <text x="406.0" y="547" text-anchor="middle" class="rval">220</text>
+    <circle cx="374" cy="544" r="2.6" class="rend"/><circle cx="438" cy="544" r="2.6" class="rend"/>
+    <path class="wire wpgnd" d="M454 544 V576"/>
+    <circle cx="454" cy="544" r="3.6" class="end wpgnd"/>
+    <circle cx="454" cy="576" r="3.6" class="end wpgnd"/>
+    <path class="wire win2" d="M358 544 V622 H486 V544"/>
+    <circle cx="358" cy="544" r="3.6" class="end win2"/>
+    <circle cx="486" cy="544" r="3.6" class="end win2"/>
+    <line x1="486" y1="528" x2="534" y2="528" class="rleg"/>
+    <rect x="492.0" y="522" width="36" height="12" rx="4" class="res"/>
+    <text x="510.0" y="531" text-anchor="middle" class="rval">220</text>
+    <circle cx="486" cy="528" r="2.6" class="rend"/><circle cx="534" cy="528" r="2.6" class="rend"/>
+    <path class="wire wpgnd" d="M550 544 V576"/>
+    <circle cx="550" cy="544" r="3.6" class="end wpgnd"/>
+    <circle cx="550" cy="576" r="3.6" class="end wpgnd"/>
+    <path class="wire win3" d="M326 544 V630 H582 V544"/>
+    <circle cx="326" cy="544" r="3.6" class="end win3"/>
+    <circle cx="582" cy="544" r="3.6" class="end win3"/>
+    <line x1="582" y1="528" x2="630" y2="528" class="rleg"/>
+    <rect x="588.0" y="522" width="36" height="12" rx="4" class="res"/>
+    <text x="606.0" y="531" text-anchor="middle" class="rval">220</text>
+    <circle cx="582" cy="528" r="2.6" class="rend"/><circle cx="630" cy="528" r="2.6" class="rend"/>
+    <path class="wire wpgnd" d="M646 544 V576"/>
+    <circle cx="646" cy="544" r="3.6" class="end wpgnd"/>
+    <circle cx="646" cy="576" r="3.6" class="end wpgnd"/>
+    <path class="wire win4" d="M310 544 V638 H678 V544"/>
+    <circle cx="310" cy="544" r="3.6" class="end win4"/>
+    <circle cx="678" cy="544" r="3.6" class="end win4"/>
+    <line x1="678" y1="528" x2="726" y2="528" class="rleg"/>
+    <rect x="684.0" y="522" width="36" height="12" rx="4" class="res"/>
+    <text x="702.0" y="531" text-anchor="middle" class="rval">220</text>
+    <circle cx="678" cy="528" r="2.6" class="rend"/><circle cx="726" cy="528" r="2.6" class="rend"/>
+    <path class="wire wpgnd" d="M742 544 V576"/>
+    <circle cx="742" cy="544" r="3.6" class="end wpgnd"/>
+    <circle cx="742" cy="576" r="3.6" class="end wpgnd"/>
+
+    <!-- transistor side (top half): collector -> top + rail (L298N 5V), emitter -> 10k -> top - rail, emitter -> INx -->
+    <path class="wire wd5v" d="M454 368 V336"/>
+    <circle cx="454" cy="368" r="3.6" class="end wd5v"/>
+    <circle cx="454" cy="336" r="3.6" class="end wd5v"/>
+    <line x1="470" y1="368" x2="470" y2="320" class="rleg"/>
+    <rect x="465" y="340" width="10" height="16" rx="3" class="res"/>
+    <circle cx="470" cy="368" r="2.6" class="rend"/><circle cx="470" cy="320" r="2.6" class="rend"/>
+    <path class="wire win1" d="M470 384 V376 H478 V250 H854 V232"/>
+    <circle cx="470" cy="384" r="3.6" class="end win1"/>
+    <path class="wire wd5v" d="M550 368 V336"/>
+    <circle cx="550" cy="368" r="3.6" class="end wd5v"/>
+    <circle cx="550" cy="336" r="3.6" class="end wd5v"/>
+    <line x1="566" y1="368" x2="566" y2="320" class="rleg"/>
+    <rect x="561" y="340" width="10" height="16" rx="3" class="res"/>
+    <circle cx="566" cy="368" r="2.6" class="rend"/><circle cx="566" cy="320" r="2.6" class="rend"/>
+    <path class="wire win2" d="M566 384 V376 H574 V262 H870 V232"/>
+    <circle cx="566" cy="384" r="3.6" class="end win2"/>
+    <path class="wire wd5v" d="M646 368 V336"/>
+    <circle cx="646" cy="368" r="3.6" class="end wd5v"/>
+    <circle cx="646" cy="336" r="3.6" class="end wd5v"/>
+    <line x1="662" y1="368" x2="662" y2="320" class="rleg"/>
+    <rect x="657" y="340" width="10" height="16" rx="3" class="res"/>
+    <circle cx="662" cy="368" r="2.6" class="rend"/><circle cx="662" cy="320" r="2.6" class="rend"/>
+    <path class="wire win3" d="M662 384 V376 H670 V274 H886 V232"/>
+    <circle cx="662" cy="384" r="3.6" class="end win3"/>
+    <path class="wire wd5v" d="M742 368 V336"/>
+    <circle cx="742" cy="368" r="3.6" class="end wd5v"/>
+    <circle cx="742" cy="336" r="3.6" class="end wd5v"/>
+    <line x1="758" y1="368" x2="758" y2="320" class="rleg"/>
+    <rect x="753" y="340" width="10" height="16" rx="3" class="res"/>
+    <circle cx="758" cy="368" r="2.6" class="rend"/><circle cx="758" cy="320" r="2.6" class="rend"/>
+    <path class="wire win4" d="M758 384 V376 H766 V286 H902 V232"/>
+    <circle cx="758" cy="384" r="3.6" class="end win4"/>
+    <text x="480" y="242" class="netlbl" fill="var(--muted)">opto emitters → IN1 · IN2 · IN3 · IN4</text>
+
+    <!-- L298N 5 V and GND onto the top rails (driver side) -->
+    <path class="wire wd5v" d="M1046 336 V170 H1000"/>
+    <circle cx="1046" cy="336" r="3.6" class="end wd5v"/>
+    <text x="1008" y="188" class="netlbl" fill="var(--wd5v)">5 V</text>
+    <path class="wire wdgnd" d="M1062 320 V140"/>
+    <circle cx="1062" cy="320" r="3.6" class="end wdgnd"/>
+
+    <!-- L298N -->
+    <rect x="760" y="60" width="240" height="170" rx="8" class="drv"/>
+    <rect x="790" y="92" width="64" height="96" rx="3" class="sink"/>
+    <line x1="798" y1="96" x2="798" y2="184" class="fin"/>
+    <line x1="808" y1="96" x2="808" y2="184" class="fin"/>
+    <line x1="818" y1="96" x2="818" y2="184" class="fin"/>
+    <line x1="828" y1="96" x2="828" y2="184" class="fin"/>
+    <line x1="838" y1="96" x2="838" y2="184" class="fin"/>
+    <line x1="848" y1="96" x2="848" y2="184" class="fin"/>
+    <text x="800" y="206" text-anchor="middle" class="silk" style="font-size:10px">L298N</text>
+    <text x="800" y="219" text-anchor="middle" class="silk" style="font-size:8px">HW-095</text>
+    <rect x="834" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(841 218) rotate(-90)" class="silk" style="font-size:8px">ENA</text>
+    <rect x="850" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(857 218) rotate(-90)" class="silk" style="font-size:8px">IN1</text>
+    <rect x="866" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(873 218) rotate(-90)" class="silk" style="font-size:8px">IN2</text>
+    <rect x="882" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(889 218) rotate(-90)" class="silk" style="font-size:8px">IN3</text>
+    <rect x="898" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(905 218) rotate(-90)" class="silk" style="font-size:8px">IN4</text>
+    <rect x="914" y="222" width="8" height="10" class="pad"/>
+    <text transform="translate(921 218) rotate(-90)" class="silk" style="font-size:8px">ENB</text>
+    <rect x="772" y="56" width="12" height="10" rx="2" class="screw"/>
+    <text transform="translate(781 72) rotate(-90)" text-anchor="end" class="silk" style="font-size:8px">OUT3</text>
+    <rect x="802" y="56" width="12" height="10" rx="2" class="screw"/>
+    <text transform="translate(811 72) rotate(-90)" text-anchor="end" class="silk" style="font-size:8px">OUT4</text>
+    <rect x="934" y="56" width="12" height="10" rx="2" class="screw"/>
+    <text transform="translate(943 72) rotate(-90)" text-anchor="end" class="silk" style="font-size:8px">OUT1</text>
+    <rect x="964" y="56" width="12" height="10" rx="2" class="screw"/>
+    <text transform="translate(973 72) rotate(-90)" text-anchor="end" class="silk" style="font-size:8px">OUT2</text>
+    <rect x="992" y="104" width="12" height="12" rx="2" class="screw"/>
+    <text x="986" y="113" text-anchor="end" class="silk" style="font-size:9px">12V</text>
+    <rect x="992" y="134" width="12" height="12" rx="2" class="screw"/>
+    <text x="986" y="143" text-anchor="end" class="silk" style="font-size:9px">GND</text>
+    <rect x="992" y="164" width="12" height="12" rx="2" class="screw"/>
+    <text x="986" y="173" text-anchor="end" class="silk" style="font-size:9px">5V</text>
+    <rect x="880" y="104" width="22" height="9" rx="2" class="jmp"/>
+    <rect x="924" y="104" width="22" height="9" rx="2" class="jmp"/>
+    <text x="913" y="126" text-anchor="middle" class="silk" style="font-size:7px">ENA · ENB caps ON</text>
+    <rect x="902" y="150" width="22" height="9" rx="2" class="jmp"/>
+    <text x="913" y="170" text-anchor="middle" class="silk" style="font-size:7px">5V-EN ON</text>
+
+    <!-- battery -->
+    <rect x="1110" y="70" width="110" height="54" rx="6" class="bat"/>
+    <text x="1165" y="94" text-anchor="middle" class="batl">12 V battery</text>
+    <text x="1165" y="110" text-anchor="middle" class="batl" style="font-size:9px">(charged ≥ 11 V)</text>
+    <path class="wire wbat" d="M1110 110 H1000"/>
+    <path class="wire wdgnd" d="M1170 124 V140 H1000"/>
+    <circle cx="1062" cy="140" r="4.5" class="dot"/>
+    <text x="1012" y="102" class="netlbl" fill="var(--wbat)">12 V (+)</text>
+    <text x="1074" y="156" class="netlbl" fill="var(--wdgnd)">driver GND</text>
+
+    <!-- chassis, top view, front at the top -->
+    <text x="1212" y="164" text-anchor="middle" class="zone">▲ FRONT</text>
+    <rect x="1272" y="150" width="16" height="140" class="tape"/>
+    <text transform="translate(1283 240) rotate(-90)" class="tapel">BLACK TAPE</text>
+    <rect x="1180" y="280" width="200" height="420" rx="16" class="chassis"/>
+    <rect x="1154" y="526" width="22" height="100" rx="4" class="wheel"/>
+    <rect x="1384" y="526" width="22" height="100" rx="4" class="wheel"/>
+    <rect x="1176" y="572" width="20" height="8" class="shaft"/>
+    <rect x="1356" y="572" width="28" height="8" class="shaft"/>
+    <rect x="1196" y="556" width="72" height="40" rx="5" class="motor"/>
+    <rect x="1290" y="556" width="66" height="40" rx="5" class="motor"/>
+    <text x="1222" y="580" text-anchor="middle" class="silk" style="font-size:9px">LEFT</text>
+    <text x="1334" y="580" text-anchor="middle" class="silk" style="font-size:9px">RIGHT</text>
+    <rect x="1243" y="548" width="6" height="8" class="pad"/>
+    <rect x="1255" y="548" width="6" height="8" class="pad"/>
+    <rect x="1299" y="548" width="6" height="8" class="pad"/>
+    <rect x="1311" y="548" width="6" height="8" class="pad"/>
+    <circle cx="1280" cy="684" r="8" class="caster"/>
+    <text x="1280" y="636" text-anchor="middle" class="complbl">chassis · top view</text>
+    <text x="1280" y="652" text-anchor="middle" class="complbl" style="font-size:9.5px">breadboard + L298N ride on top</text>
+    <text x="1212" y="252" text-anchor="middle" class="complbl">LEFT IR</text>
+    <text x="1348" y="252" text-anchor="middle" class="complbl">RIGHT IR</text>
+    <rect x="1190" y="258" width="44" height="42" rx="3" class="irpcb"/>
+    <rect x="1202" y="262" width="20" height="10" rx="2" class="irhead"/>
+    <circle cx="1207" cy="267" r="2.6" class="irled"/><circle cx="1217" cy="267" r="2.6" class="irled"/>
+    <rect x="1197" y="300" width="6" height="8" class="pad"/>
+    <rect x="1209" y="300" width="6" height="8" class="pad"/>
+    <rect x="1221" y="300" width="6" height="8" class="pad"/>
+    <text transform="translate(1202.5 297) rotate(-90)" class="silk" style="font-size:6px">VCC</text>
+    <text transform="translate(1214.5 297) rotate(-90)" class="silk" style="font-size:6px">GND</text>
+    <text transform="translate(1226.5 297) rotate(-90)" class="silk" style="font-size:6px">OUT</text>
+    <rect x="1326" y="258" width="44" height="42" rx="3" class="irpcb"/>
+    <rect x="1338" y="262" width="20" height="10" rx="2" class="irhead"/>
+    <circle cx="1343" cy="267" r="2.6" class="irled"/><circle cx="1353" cy="267" r="2.6" class="irled"/>
+    <rect x="1333" y="300" width="6" height="8" class="pad"/>
+    <rect x="1345" y="300" width="6" height="8" class="pad"/>
+    <rect x="1357" y="300" width="6" height="8" class="pad"/>
+    <text transform="translate(1338.5 297) rotate(-90)" class="silk" style="font-size:6px">VCC</text>
+    <text transform="translate(1350.5 297) rotate(-90)" class="silk" style="font-size:6px">GND</text>
+    <text transform="translate(1362.5 297) rotate(-90)" class="silk" style="font-size:6px">OUT</text>
+
+    <!-- IR sensor cables: sources ordered left-to-right with deepest run first, so nothing crosses -->
+    <path class="wire wirr" d="M118 544 V740 H1448 V318 H1360 V308"/>
+    <circle cx="118" cy="544" r="3.6" class="end wirr"/>
+    <path class="wire wpgnd" d="M166 576 V728 H1436 V330 H1348 V308"/>
+    <circle cx="166" cy="576" r="3.6" class="end wpgnd"/>
+    <path class="wire w3v3" d="M182 592 V716 H1424 V342 H1336 V308"/>
+    <circle cx="182" cy="592" r="3.6" class="end w3v3"/>
+    <path class="wire wirl" d="M198 544 V674 H1124 V342 H1224 V308"/>
+    <circle cx="198" cy="544" r="3.6" class="end wirl"/>
+    <path class="wire wpgnd" d="M230 576 V662 H1112 V330 H1212 V308"/>
+    <circle cx="230" cy="576" r="3.6" class="end wpgnd"/>
+    <path class="wire w3v3" d="M262 592 V650 H1100 V318 H1200 V308"/>
+    <circle cx="262" cy="592" r="3.6" class="end w3v3"/>
+    <text x="700" y="646" class="netlbl" fill="var(--muted)">left IR · 3V3 / GND / OUT → j9 (GP6)</text>
+    <text x="560" y="710" class="netlbl" fill="var(--muted)">right IR · 3V3 / GND / OUT → j4 (GP2)</text>
+
+    <!-- motor leads: nested so none cross. OUT1/2 = motor A = left wheel, OUT3/4 = motor B = right wheel (screw order drawn swapped to avoid crossings) -->
+    <path class="wire wmot" d="M778 56 V16 H1314 V548"/>
+    <path class="wire wmot2" d="M808 56 V28 H1302 V548"/>
+    <path class="wire wmot" d="M940 56 V40 H1258 V548"/>
+    <path class="wire wmot2" d="M970 56 V52 H1246 V548"/>
+    <text x="766" y="26" text-anchor="end" class="netlbl" fill="var(--wmot)">OUT3 · OUT4 → right motor</text>
+    <text x="766" y="48" text-anchor="end" class="netlbl" fill="var(--wmot)">OUT1 · OUT2 → left motor</text>
+  </svg>
+  </div>
+
+  <h2>Wiring list</h2>
+  <p class="sub" style="margin-bottom:.5rem">Holes are row letter + column number (<code>j20</code> = row j, column 20). Each 4N25 sits across the trench with its dot (pin 1) bottom-left.</p>
+  <div class="tbl">
+  <h3>The four optocouplers</h3>
+  <table>
+    <thead><tr><th>Channel</th><th>Pico pin</th><th>220 Ω</th><th>4N25 pins 1-2-3 / 6-5-4</th><th>Cathode (pin 2)</th><th>Collector (pin 5)</th><th>Emitter (pin 4)</th></tr></thead>
+    <tbody>
+      <tr><td>1 → IN1</td><td>GP15 (j20)</td><td>j20 → j24</td><td>f24-f25-f26 / e24-e25-e26</td><td>j25 → bottom − rail</td><td>a25 → top + rail</td><td>10k a26 → top − rail; b26 → IN1</td></tr>
+      <tr><td>2 → IN2</td><td>GP14 (j19), jumper j19 → j27</td><td>i27 → i30</td><td>f30-f31-f32 / e30-e31-e32</td><td>j31 → bottom − rail</td><td>a31 → top + rail</td><td>10k a32 → top − rail; b32 → IN2</td></tr>
+      <tr><td>3 → IN3</td><td>GP13 (j17), jumper j17 → j33</td><td>i33 → i36</td><td>f36-f37-f38 / e36-e37-e38</td><td>j37 → bottom − rail</td><td>a37 → top + rail</td><td>10k a38 → top − rail; b38 → IN3</td></tr>
+      <tr><td>4 → IN4</td><td>GP12 (j16), jumper j16 → j39</td><td>i39 → i42</td><td>f42-f43-f44 / e42-e43-e44</td><td>j43 → bottom − rail</td><td>a43 → top + rail</td><td>10k a44 → top − rail; b44 → IN4</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="font-size:.9rem;margin-top:.4rem">Pins 3 and 6 of each 4N25 are not connected. The three jumpers run under the board edge so they don't cross the cathode wires.</p>
+
+  <h3>HC-SR04 (front of the robot)</h3>
+  <table>
+    <thead><tr><th>HC-SR04 pin</th><th>Goes to</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>VCC</td><td>cell pack + lead (VSYS, a2)</td><td>≈ 4.5 V; works on most modules</td></tr>
+      <tr><td>TRIG</td><td>a14 (GP21)</td><td>start a ping</td></tr>
+      <tr><td>ECHO</td><td>1 kΩ → a15 (GP20)</td><td>top half of the divider</td></tr>
+      <tr><td>2 kΩ</td><td>b15 (GP20) → b18 (GND)</td><td>bottom half: keeps ECHO under 3.3 V</td></tr>
+      <tr><td>GND</td><td>a18 (Pico GND, pin 23)</td><td>Pico side</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Power, ground, L298N</h3>
+  <table>
+    <thead><tr><th>Part / wire</th><th>From</th><th>To</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>cell pack</td><td>+ / −</td><td>a2 (VSYS) / a3 (GND)</td><td>Pico side supply. Off whenever USB is plugged in.</td></tr>
+      <tr><td>3V3 jumper</td><td>b5 (3V3)</td><td>bottom + rail</td><td>IR sensors</td></tr>
+      <tr><td>GND jumper</td><td>j3 (GND)</td><td>bottom − rail</td><td>Pico GND rail: IR GND, opto cathodes</td></tr>
+      <tr><td>5 V wire</td><td>top + rail (col 62)</td><td>L298N 5V screw</td><td>feeds the four opto collectors</td></tr>
+      <tr><td>GND wire</td><td>top − rail (col 63)</td><td>L298N GND screw</td><td>driver GND: the four 10k pull-downs</td></tr>
+      <tr><td>battery</td><td>+ / −</td><td>L298N 12V / GND screw</td><td>motor supply</td></tr>
+      <tr><td>motors</td><td>OUT1/OUT2, OUT3/OUT4</td><td>left, right</td><td>unchanged</td></tr>
+      <tr><td>caps</td><td>ENA, ENB, 5V-EN</td><td>all ON</td><td>speed comes from PWM on IN1–IN4</td></tr>
+      <tr><td>remove</td><td colspan="2">GP21–GP16 → L298N wires, and the a18 → top − rail wire</td><td>replaced by the optos; grounds must stay apart</td></tr>
+    </tbody>
+  </table>
+
+  <h3>IR line sensors (unchanged)</h3>
+  <table>
+    <thead><tr><th>Sensor pin</th><th>Left IR</th><th>Right IR</th></tr></thead>
+    <tbody>
+      <tr><td>VCC</td><td>bottom + rail (col 13)</td><td>bottom + rail (col 8)</td></tr>
+      <tr><td>GND</td><td>bottom − rail (col 11)</td><td>bottom − rail (col 7)</td></tr>
+      <tr><td>OUT</td><td>j9 → GP6</td><td>j4 → GP2</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Bench notes</h2>
+  <ol class="notes">
+    <li><strong>Non-inverting optos.</strong> Each 4N25 is an emitter follower: GP HIGH → LED on → IN pin HIGH. With the Pico off, the 10k pulls every IN low, so the motors stay off.</li>
+    <li><strong>The code needs updating</strong> for the new pins (GP15/14/13/12 with PWM on the IN lines at about 500 Hz, like the bot B sketch, plus the HC-SR04 on GP21/GP20). The current sketch won't drive this wiring.</li>
+    <li><strong>Parts:</strong> 4 × 4N25, 4 × 220 Ω, 4 × 10 kΩ, 1 × 1 kΩ, 1 × 2 kΩ (or two 1 kΩ in series), 3 jumpers for channels 2–4.</li>
+    <li><strong>Rails:</strong> check that the top rails reach from column 63 to column 25, and the bottom − rail from column 3 to column 43. Bridge any mid-board gap with a short jumper.</li>
+    <li>Pin positions vary between boards. Wire by the printed label, not by position in this drawing.</li>
+  </ol>
+
+  <footer>previous versions: line_follower_direct_version.html (no optos) · line_follower_opto_version.html (2 optos)</footer>
+</div>
+
+</body></html>

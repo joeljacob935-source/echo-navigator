@@ -1,0 +1,11 @@
+step,test,what we measured,change made
+1,1 m straight,"90 cm left and 36 cm back, in a curve",counted 10 hand turns per wheel: left 1339 and right 801 counts per turn
+2,1 m straight,"1 m forward, 15 cm to the right",right wheel set to 841.3 counts per turn
+3,1 m straight,"straight, but 9 cm too far",wheel diameter 6.5 -> 7.06 cm
+4,1 m straight,1 cm to the left,kept
+5,360 turn (clockwise),a little more than 270 deg,wheel track 16 -> 20.6 cm
+6,360 turn (clockwise),about 375 deg,track 19.8 cm
+7,360 turn (clockwise),about 350 deg,"track 20.1, then 20.2 cm"
+8,90 turns (clockwise),4-5 deg short each,+3 deg added to each clockwise turn
+9,90 turns (counter-clockwise),7-8 deg too far with +3,-4.5 deg for counter-clockwise turns
+10,360 turn (counter-clockwise),"7.5 deg too far, then 2 deg",target = 85.5 + 0.9663 x (angle - 90)

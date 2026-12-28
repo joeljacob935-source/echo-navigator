@@ -1,0 +1,88 @@
+Front sonar pair: at-rest readings and square-up tests
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 28 Nov 01:09
+pair L 31.0  R 27.8  L-R 3.22
+pair L 31.0  R 27.8  L-R 3.22
+pair L 31.0  R 27.8  L-R 3.22
+pair L 31.0  R 27.8  L-R 3.22
+pair L 30.2  R 28.7  L-R 1.55
+pair L 30.9  R 27.8  L-R 3.14
+pair L 31.1  R 27.8  L-R 3.29
+pair L 30.6  R 28.7  L-R 1.93
+pair L 30.6  R 28.7  L-R 1.90
+pair L 30.2  R 28.7  L-R 1.47
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.05
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.05
+pair L 29.7  R 29.6  L-R 0.16
+pair L 29.7  R 28.7  L-R 1.03
+pair L 29.7  R 28.7  L-R 1.03
+n 20 mean 1.78 median 1.26 stdev 1.01
+
+######## 28 Nov 01:10
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.48
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.48
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 29.7  R 28.7  L-R 1.03
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.2  R 28.7  L-R 1.47
+pair L 30.6  R 27.8  L-R 2.79
+n 20 mean 1.51 median 1.47 stdev 0.31
+
+######## 28 Nov 01:16
+pair L 31.9  R 29.6  L-R 2.38
+pair L 32.3  R 29.6  L-R 2.72
+pair L 32.3  R 29.6  L-R 2.71
+pair L 31.9  R 29.6  L-R 2.38
+pair L 32.3  R 29.6  L-R 2.72
+pair L 32.3  R 29.6  L-R 2.72
+pair L 31.9  R 29.6  L-R 2.31
+
+######## 28 Nov 01:18
+pair L 31.1  R 29.8  L-R 1.26
+pair L 31.5  R 29.8  L-R 1.69
+pair L 31.1  R 29.8  L-R 1.28
+pair L 31.1  R 29.8  L-R 1.26
+pair L 31.1  R 29.3  L-R 1.81
+pair L 31.1  R 29.3  L-R 1.79
+pair L 31.1  R 29.3  L-R 1.81
+pair L 31.1  R 29.3  L-R 1.79
+pair L 31.1  R 29.3  L-R 1.81
+pair L 31.1  R 29.3  L-R 1.81
+pair square: 28 pairs, slope -0.252, square at -9.4 of -28.8 -> now L 30.6 R 29.3
+pair square at -9.4 deg (slope -0.252, 28 pairs) -> L 30.6  R 29.3
+square-up result: 29.9
+at rest (10 readings): left spread 0.4 cm (stdev 0.12), right spread 0.5 cm (stdev 0.24)
+
+######## 28 Nov 01:20
+pair L 36.5  R 30.4  L-R 6.12
+pair L 36.1  R 30.4  L-R 5.71
+pair L 36.1  R 30.4  L-R 5.69
+pair square: 29 pairs, slope -0.226, square at -9.4 of -28.6 -> now L 33.7 R 30.9
+pair square at -9.4 deg (slope -0.226, 29 pairs) -> L 33.7  R 30.9
+square-up result: 32.3
+
+######## 28 Nov 01:22
+pair L 34.9  R 35.7  L-R -0.72
+pair L 34.5  R 35.7  L-R -1.16
+pair L 37.4  R 35.7  L-R 1.76
+pair square 1: 35 pairs, slope -0.119, square at -15.1 of -28.4 -> now L 34.6 R 33.0 = -0.7 deg off
+square-up result: 33.8

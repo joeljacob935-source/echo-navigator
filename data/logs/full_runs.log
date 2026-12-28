@@ -1,0 +1,367 @@
+Full runs: start pocket -> T1 -> line -> wall near T2
+Times are IST, 2026. Copied from the robot's USB serial output; upload messages removed, readings unchanged.
+
+######## 28 Nov 04:21
+T1 run requested over USB
+---- run 1 since power-up (117 s) ----
+[0.4s] room check 0: front 60.3 / 97.3  left 9.8  right 89.9
+[0.4s]   wall LEFT (9.8): turn -90, move 30 cm
+[5.6s] room check 1: front 41.1 / 42.6  left 24.8  right 71.2
+[5.6s]   wall LEFT (24.8): turn -90, move 15 cm
+[9.5s] room check 2: front 60.6 / 81.7  left 69.6  right 48.6
+[9.5s]   room to spin: OK
+[17.0s] scan done: nearest wall at 155 (34.1 cm)
+[19.9s] pair start: L 19.7 R 27.5 = 42.9 deg off
+[23.5s] pair stop 1: square predicted at 9.5, stopped at -8.6 -> L 21.1 R 16.9 = -15.5 deg off
+[26.0s] pair stop 2: square predicted at -9.0, stopped at -9.3 -> L 18.7 R 16.6 = -3.5 deg off
+[26.2s] square: front 17.6  left 34.5  right 113.7
+[26.2s] -> facing the LEFT wall: x 35.6  y 44.0
+[26.2s] line up: front 17.6 -> drive -17.4 (target reading 35.0)
+[27.6s] y from the bottom wall: 43.4
+[33.3s] straight up 41.1 cm
+[35.6s] to the line: turn right
+[40.0s] line found after 25.7 cm
+[44.1s] on the line -> follow
+[44.1s] line follow start
+[61.8s] lost at 175 cm (17.7 s) -> turn left
+[64.3s] end: left turn found the line at 180 cm -> follow it to its end
+[65.3s] end of the line at 189 cm
+[65.4s] line follow end after 21.3 s, 189 cm along the line
+[65.7s] finish: turn 45 right, drive to the wall
+[71.3s] touching the wall
+[71.3s] wall reached (touching)
+[71.3s] finished
+[71.3s] took 71.3 s
+
+######## 28 Nov 04:36
+T1 run requested over USB
+---- run 1 since power-up (22 s) ----
+[0.4s] room check 0: front 65.7 / 111.6  left 96.6  right 30.6
+[0.4s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[8.9s] scan done: nearest wall at 135 (36.1 cm)
+[11.6s] pair start: L 25.5 R 24.5 = 3.0 deg off
+[15.2s] pair sweep 1: no usable fit -> retry
+[19.2s] pair sweep 2: square at -51.3 (outside the sweep) -> next start -2.8
+[21.4s] pair stop 3: square predicted at -1.4, stopped at -8.9 -> L 22.5 R 20.5 = -3.0 deg off
+[21.4s] pair: not square after 3 tries -> not accepted
+[23.7s] pair start: L 63.4 R 57.2 = -25.4 deg off
+[28.0s] pair sweep 1: no usable fit -> retry
+[31.9s] pair sweep 2: no usable fit -> retry
+[35.9s] pair sweep 3: no usable fit -> retry
+[35.9s] pair: not square after 3 tries -> not accepted
+[38.3s] pair start: L 118.9 R 112.3 = -27.5 deg off
+[38.3s] pair: wall too far (112.3 cm) -> skip
+[40.5s] pair start: L 24.6 R 22.5 = -3.5 deg off
+[43.1s] pair stop 1: square predicted at -12.4, stopped at -14.0 -> L 23.8 R 21.5 = -4.7 deg off
+[43.3s] square: front 22.6  left 30.5  right 124.6
+[43.3s] -> facing the LEFT wall: x 40.6  y 40.0
+[43.3s] line up: front 22.6 -> drive -12.4 (target reading 35.0)
+[44.5s] y from the bottom wall: 39.8
+[50.2s] straight up 44.7 cm
+[52.6s] to the line: turn right
+[56.6s] line found after 21.7 cm
+[61.2s] on the line -> follow
+[61.2s] line follow start
+[75.7s] lost at 175 cm (14.5 s) -> turn left
+[78.1s] end: left turn found the line at 179 cm -> follow it to its end
+[78.4s] end of the line at 182 cm
+[78.5s] line follow end after 17.3 s, 182 cm along the line
+[78.8s] finish: turn 45 right, drive to the wall
+[84.4s] touching the wall
+[84.4s] wall reached (touching)
+[84.4s] finished
+[84.4s] took 84.4 s
+
+######## 28 Nov 04:52
+T1 run requested over USB
+---- run 1 since power-up (586 s) ----
+[0.5s] room check 0: front 17.2 / -1.0  left 59.9  right 47.0
+[0.5s]   wall ahead -> back up 15 cm
+[2.4s] room check 1: front 77.0 / 78.5  left 68.4  right 47.4
+[2.4s]   room to spin: OK
+[9.9s] scan done: nearest wall at 145 (35.2 cm)
+[12.8s] pair: no single flat wall ahead (L 23.2 R 45.9)
+[15.1s] pair start: L 32.8 R 31.9 = 3.5 deg off
+[18.7s] pair sweep 1: no usable fit -> retry
+[22.7s] pair sweep 2: square at -44.3 (outside the sweep) -> next start 3.9
+[24.9s] pair stop 3: square predicted at -9.0, stopped at -8.7 -> L 30.2 R 28.1 = -3.9 deg off
+[25.1s] square: front 29.1  left 71.7  right 26.6
+[25.1s] -> facing the BOTTOM wall: x 37.1  y 47.1
+[27.7s] pair start: L 65.6 R 62.5 = -9.2 deg off
+[30.1s] pair stop 1: square predicted at -6.0, stopped at -8.6 -> L 65.4 R 64.4 = 2.4 deg off
+[32.6s] pair stop 2: square predicted at -11.3, stopped at -13.1 -> L 66.5 R 64.5 = -3.1 deg off
+[32.6s] turned to the RIGHT wall, front 65.5
+[32.6s] line up: front 65.5 -> drive 17.2 (target reading 48.3)
+[34.1s] y from the bottom wall: 40.4
+[36.1s] straight up 44.1 cm
+[38.5s] to the line: turn right
+[41.4s] line found after 10.6 cm
+[46.3s] on the line -> follow
+[46.3s] line follow start
+[60.3s] end: lost the line at 177 cm (14.0 s) -> finish
+[60.4s] line follow end after 14.1 s, 177 cm along the line
+[60.7s] finish: turn 100 left, drive to the wall
+[67.1s] touching the wall
+[67.1s] wall reached (touching)
+[67.1s] finished
+[67.1s] took 67.1 s
+
+######## 28 Nov 07:45
+T1 run requested over USB
+---- run 1 since power-up (11 s) ----
+[0.5s] room check 0: front -1.0 / -1.0  left 25.1  right 76.9
+[0.5s]   no front echo: maybe nose on a wall -> back up 6 cm and look again
+[1.8s] room check 1: front -1.0 / -1.0  left 27.1  right 74.9
+[1.8s]   room to spin: OK
+[9.5s] scan done: nearest wall at 305 (25.8 cm)
+[11.1s] pair start: L 21.5 R 20.8 = 4.6 deg off
+[14.3s] pair stop 1: square predicted at -21.9, stopped at -21.1 -> L 21.7 R 19.5 = -4.3 deg off
+[14.5s] square: front 20.6  left 12.2  right 158.4
+[14.5s] -> facing the LEFT wall: x 38.6  y 21.7
+[14.5s] line up: front 20.6 -> drive -14.4 (target reading 35.0)
+[15.7s] y from the bottom wall: 22.0
+[21.4s] straight up 62.5 cm
+[24.3s] DROP at T1
+[25.4s] to the line: turn right
+[28.9s] line found after 17.0 cm
+[33.2s] on the line -> follow
+[33.2s] line follow start
+[53.1s] end: lost the line at 184 cm (19.8 s) -> finish
+[53.2s] line follow end after 20.0 s, 184 cm along the line
+[53.4s] finish: turn 100 left, drive to the wall
+[70.8s] no wall within 120 cm
+[70.8s] finished
+[70.8s] took 70.8 s
+---- run 2 since power-up (119 s) ----
+[0.4s] room check 0: front 21.1 / 21.3  left 40.3  right 29.3
+[0.4s]   room to spin: OK
+[0.8s] wall straight ahead (L 22.5 R 21.1) -> square now, no scan
+[1.2s] pair start: L 21.3 R 21.1 = 7.4 deg off
+
+######## 28 Nov 07:48
+[11.7s] DROP at T1
+[17.7s] line found after 30.1 cm
+[39.4s] end: lost the line at 166 cm (17.6 s) -> finish
+[39.7s] finish: turn 100 left, drive to the wall
+[56.1s] touching the wall
+[56.1s] wall reached (touching)
+[56.1s] finished
+[56.1s] took 56.1 s
+
+######## 28 Nov 09:01
+---- run 1 since power-up (50 s) ----
+[0.5s] room check 0: front 84.4 / 208.0  left 30.8  right 83.9
+[0.5s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[9.0s] scan done: nearest wall at 245 (25.1 cm)
+[11.7s] pair start: L 12.8 R 12.9 = 8.9 deg off
+[15.3s] pair sweep 1: no usable fit -> retry
+[19.5s] pair stop 2: square predicted at -33.0, stopped at -33.1 -> L 14.0 R 9.8 = -15.0 deg off
+[23.5s] pair stop 3: square predicted at -30.7, stopped at -30.5 -> L 18.2 R 10.5 = -32.2 deg off
+[23.5s] pair: not square after 3 tries -> not accepted
+[25.9s] pair start: L 126.2 R 115.5 = -42.7 deg off
+[25.9s] pair: wall too far (115.5 cm) -> skip
+[28.2s] pair start: L 76.0 R 72.2 = -13.1 deg off
+[28.2s] pair: wall too far (72.2 cm) -> skip
+[30.5s] pair start: L 13.4 R 10.8 = -6.6 deg off
+[32.8s] pair stop 1: square predicted at -9.2, stopped at -9.5 -> L 12.3 R 12.2 = 7.4 deg off
+[33.0s] square: front 12.3  left 20.8  right 78.6
+[33.0s] -> facing the BOTTOM wall: x 88.5  y 30.3
+[39.4s] pair start: L 77.2 R 72.1 = -19.9 deg off
+[43.6s] pair sweep 1: no usable fit -> retry
+[47.4s] pair sweep 2: no usable fit -> retry
+[51.0s] pair stop 3: square predicted at 1.0, stopped at -22.9 -> L 78.9 R 74.1 = -18.8 deg off
+[51.0s] pair: not square after 3 tries -> not accepted
+[51.0s] turned to the LEFT wall, front 74.5
+[51.0s] line up: front 74.5 -> drive 39.5 (target reading 35.0)
+[53.3s] y from the bottom wall: 39.8
+[59.0s] straight up 44.7 cm
+[61.2s] DROP at T1
+[62.4s] to the line: turn right
+[65.2s] line found after 9.9 cm
+[70.0s] on the line -> follow
+[86.8s] end: lost the line at 181 cm (16.7 s) -> finish
+[87.2s] finish: turn 100 left, drive to the wall
+[89.4s] touching the wall (front reads 0.7)
+[89.4s] wall reached (touching)
+[89.4s] finished
+[89.4s] took 89.4 s
+
+######## 28 Nov 09:46
+[4.8s] room check 1: front 74.5 / 149.5  left 23.9  right 75.8
+[4.8s]   wall LEFT (23.9): turn -90, move 16 cm
+[8.9s] room check 2: front 16.6 / 37.3  left 78.8  right 78.3
+[8.9s]   wall ahead -> back up 15 cm
+[10.9s] room check 3: front 48.4 / 54.1  left 65.9  right 76.5
+[10.9s]   room to spin: OK
+[11.2s] look 0: L 54.5 R 48.8
+[12.5s] look 1: L 32.6 R 29.8 -> square up
+[12.9s] pair start: L 32.6 R 29.8 = -7.3 deg off
+[15.1s] pair stop 1: square predicted at -6.7, stopped at -9.7 -> L 32.0 R 30.1 = -2.3 deg off
+[17.8s] pair stop 2: square predicted at -17.0, stopped at -17.4 -> L 31.9 R 30.1 = -1.9 deg off
+[18.1s] square: front 31.0  left 112.2  right 32.5
+[18.1s] -> facing the RIGHT wall: x 70.3  y 42.0
+[18.1s] line up: front 31.0 -> drive -17.3 (target reading 48.3)
+[19.5s] y from the bottom wall: 42.8
+[21.5s] straight up 41.7 cm
+[23.6s] DROP at T1
+[24.8s] to the line: turn right
+[28.8s] line found after 22.6 cm
+[33.1s] on the line -> follow
+[33.1s] line follow start
+[41.6s] line lost (1.5 s) -> stop
+[41.7s] line follow end after 8.6 s, 68 cm along the line
+[41.7s] finished
+[41.7s] took 41.7 s
+
+######## 28 Nov 12:20
+---- run 1 since power-up (101 s) ----
+[0.4s] room check 0: front 80.9 / 170.8  left 26.0  right 52.0
+[0.4s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[8.9s] scan done: nearest wall at 265 (28.0 cm)
+[11.3s] pair start: L 18.7 R 17.2 = 0.2 deg off
+[11.5s] square: front 18.0  left 32.1  right 72.3
+[11.5s] -> facing the BOTTOM wall: x 79.7  y 36.0
+[13.8s] side wall not seen after the turn
+[13.8s] localise FAILED
+[13.8s] took 13.8 s
+
+######## 28 Nov 12:22
+T1 run requested over USB
+---- run 1 since power-up (7 s) ----
+[0.5s] room check 0: front 18.8 / -1.0  left 57.2  right 17.9
+[0.5s]   wall ahead -> back up 13 cm
+[2.2s] room check 1: front 28.1 / 27.7  left 77.6  right 22.8
+[2.2s]   wall RIGHT (22.8): turn -90, move 17 cm
+[6.8s] room check 2: front 88.3 / 95.8  left 95.3  right 52.5
+[6.8s]   room to spin: OK
+[7.1s] look 0: L 96.2 R 93.8
+[8.5s] look 1: L 127.7 R 83.8
+[9.9s] look 2: L 201.1 R 79.3
+[11.2s] look 3: L 80.6 R 61.8
+[12.5s] look 4: L 37.0 R 36.4 -> square up
+[12.9s] pair start: L 37.0 R 35.7 = 0.8 deg off
+[13.1s] square: front 36.3  left 34.0  right 66.7
+[13.1s] -> facing the BOTTOM wall: x 76.0  y 54.3
+[15.7s] pair start: L 23.2 R 23.3 = 9.1 deg off
+[19.4s] pair sweep 1: no usable fit -> retry
+[22.8s] pair stop 2: square predicted at -20.9, stopped at -21.1 -> L 23.5 R 21.5 = -3.0 deg off
+[22.8s] turned to the RIGHT wall, front 22.5
+[22.8s] line up: front 22.5 -> drive -25.8 (target reading 48.3)
+[24.5s] y from the bottom wall: 50.9
+[26.5s] straight up 33.6 cm
+[28.3s] DROP at T1
+[29.5s] to the line: turn right
+[33.2s] line found after 19.4 cm
+[37.4s] on the line -> follow
+[37.4s] line follow start
+[46.5s] line lost (1.5 s) -> stop
+[46.7s] line follow end after 9.2 s, 68 cm along the line
+[46.7s] finished
+[46.7s] took 46.7 s
+
+######## 28 Nov 13:00
+T1 run requested over USB
+---- run 1 since power-up (99 s) ----
+[0.4s] room check 0: front 26.6 / 27.4  left 123.9  right 22.1
+[0.4s]   wall RIGHT (22.1): turn -90, move 18 cm
+[5.1s] room check 1: front 95.2 / 96.4  left 106.7  right 49.6
+[5.1s]   room to spin: OK
+[5.3s] look 0: L 96.5 R 95.2
+[6.7s] look 1: L 116.3 R 96.4
+[8.0s] look 2: L -1.0 R 64.1
+[9.3s] look 3: L 80.6 R 74.8
+[10.7s] look 4: L 35.4 R 34.9 -> square up
+[11.1s] pair start: L 35.4 R 34.9 = 5.1 deg off
+[13.5s] pair stop 1: square predicted at -7.9, stopped at -11.5 -> L 35.9 R 35.1 = 4.1 deg off
+[16.4s] pair stop 2: square predicted at -18.5, stopped at -18.5 -> L 36.8 R 34.6 = -4.3 deg off
+[16.6s] square: front 35.7  left 34.0  right 66.0
+[16.6s] -> facing the BOTTOM wall: x 75.7  y 53.7
+[19.3s] pair start: L 26.2 R 23.7 = -6.1 deg off
+[23.0s] pair sweep 1: no usable fit -> retry
+[25.9s] pair stop 2: square predicted at -12.4, stopped at -12.8 -> L 26.1 R 24.2 = -2.3 deg off
+[25.9s] turned to the RIGHT wall, front 25.2
+[25.9s] line up: front 25.2 -> drive -23.1 (target reading 48.3)
+[27.5s] y from the bottom wall: 51.6
+[29.5s] straight up 32.9 cm
+[31.3s] DROP at T1
+[32.4s] to the line: turn right
+[35.8s] line found after 15.1 cm
+[40.3s] on the line -> follow
+[40.3s] line follow start
+[50.3s] line lost (1.5 s) -> stop
+[50.4s] line follow end after 10.1 s, 78 cm along the line
+[50.4s] finished
+[50.4s] took 50.4 s
+
+######## 28 Nov 15:27
+[14.1s] look 6: L 133.5 R 22.4
+[15.5s] look 7: L -1.0 R 148.8
+[16.8s] look 8: L 97.9 R 90.8
+[18.2s] look 9: L -1.0 R 118.8
+[19.6s] look 10: L 67.7 R 59.3
+[20.9s] look 11: L 217.7 R 72.8
+[22.3s] look 12: L 37.7 R 30.6
+[23.6s] look 13: L 150.9 R 36.9
+[24.9s] look 14: L 130.8 R 22.1
+[26.3s] look 15: L -1.0 R 147.8
+[26.3s] no wall could be squared AND identified
+[26.3s] localise FAILED
+[26.3s] took 26.3 s
+---- run 2 since power-up (177 s) ----
+[0.4s] room check 0: front 26.9 / 30.4  left 133.2  right 13.6
+[0.4s]   wall RIGHT (13.6): turn -90, move 26 cm
+[5.9s] room check 1: front 90.8 / 100.6  left 66.6  right 143.8
+[5.9s]   room to spin: OK
+[6.2s] look 0: L 99.0 R 90.8
+[7.6s] look 1: L 126.4 R 116.3
+[8.9s] look 2: L 58.6 R 57.4
+[10.3s] look 3: L 77.8 R 70.7
+[11.6s] look 4: L 34.7 R 32.2 -> square up
+[12.0s] pair start: L 37.6 R 32.2 = -21.5 deg off
+[16.0s] pair stop 1: square predicted at -25.3, stopped at -25.2 -> L 36.5 R 33.5 = -8.5 deg off
+[19.0s] pair stop 2: square predicted at -16.4, stopped at -18.1 -> L 34.4 R 34.1 = 6.4 deg off
+[19.3s] square: front 34.2  left 37.8  right 62.1
+[19.3s] -> facing the BOTTOM wall: x 71.8  y 52.2
+[22.3s] side wall not seen after the turn -> line up by wheel distance from x 71.8
+[22.3s] turned to the RIGHT wall, front -1.0
+[22.3s] line up: front -1.0 -> drive -18.8 (target reading 48.3)
+[23.8s] y from the bottom wall: 50.7
+[25.8s] straight up 33.8 cm
+[27.6s] DROP at T1
+[28.8s] to the line: turn right
+[32.1s] line found after 14.5 cm
+[36.6s] on the line -> follow
+[36.6s] line follow start
+
+######## 28 Nov 16:05
+T1 run requested over USB
+---- run 1 since power-up (37 s) ----
+[0.4s] room check 0: front 128.4 / 131.8  left 53.6  right 44.3
+[0.4s]   room to spin: OK -> nudge forward 8 cm (rear clearance)
+[1.8s] look 0: L 125.2 R 119.9
+[3.1s] look 1: L 234.4 R 135.1
+[4.5s] look 2: L 46.7 R 44.3
+[5.8s] look 3: L -1.0 R 50.6
+[7.2s] look 4: L 11.4 R 9.8
+[8.5s] look 5: L 47.3 R 48.8
+[9.8s] look 6: L 44.0 R 37.1 -> square up
+[10.2s] pair start: L 44.4 R 37.1 = -30.2 deg off
+[14.5s] pair sweep 1: no usable fit -> retry
+[18.5s] pair sweep 2: no usable fit -> retry
+[18.5s] pair: not square after 2 tries -> not accepted
+[19.9s] look 7: L 143.7 R 16.3
+[21.3s] look 8: L 126.8 R 120.1
+[22.6s] look 9: L 146.6 R 134.6
+[24.0s] look 10: L 45.7 R 44.9 -> square up
+[24.4s] pair start: L 45.7 R 44.5 = 1.3 deg off
+[26.7s] pair stop 1: square predicted at -10.7, stopped at -10.1 -> L 46.7 R 44.7 = -3.3 deg off
+[27.0s] square: front 45.7  left 23.0  right 127.4
+[27.0s] -> facing the LEFT wall: x 63.7  y 32.5
+[27.0s] line up: front 45.7 -> drive 10.7 (target reading 35.0)
+[28.1s] y from the bottom wall: 31.9
+[33.8s] straight up 52.6 cm
+[36.3s] DROP at T1
+[37.5s] to the line: turn right
+[41.0s] line found after 16.7 cm
+[45.5s] on the line -> follow
+[45.5s] line follow start
